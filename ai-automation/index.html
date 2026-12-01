@@ -221,6 +221,9 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 .pane{margin:0;padding:16px;font-family:var(--f-mono);font-size:12.5px;line-height:1.65;color:#c6d2e8;overflow:auto;max-height:430px;white-space:pre-wrap;word-break:break-word}
 .pane .t{color:#5b6b8c}.pane .ok{color:var(--green)}.pane .warn{color:var(--orange)}.pane .err{color:var(--pink)}.pane .k{color:var(--cyan)}.pane .s{color:#fbbf77}.pane .c{color:#5b6b8c}
 .demo-note{font-size:13px;color:var(--muted);padding:12px 16px;border-top:1px solid var(--line)}
+.officewrap{border:1px solid var(--line);border-radius:14px;background:#120f1c;margin:0 0 16px;overflow:hidden}
+.officewrap[hidden]{display:none}
+#ofc{display:block;width:100%;height:auto;image-rendering:pixelated}
 .guide{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px}
 .guide .gb{flex:none;width:52px;animation:float 3.4s ease-in-out infinite}
 .guide .gb svg{width:52px;height:auto}
@@ -370,6 +373,7 @@ footer a,.row a{display:inline-block;padding:8px 2px}
     <div class="dbody">
       <div class="canvas">
         <div class="dhead"><h3 id="dtitle"></h3><button class="run" id="drun" type="button">▶ Run workflow</button></div>
+        <div class="officewrap" id="officewrap"><canvas id="ofc" width="640" height="290" aria-label="Pixel office where AI agents work in their rooms; the active agent lights up during the run"></canvas></div>
         <div class="guide"><div class="gb" id="gbot"></div><div class="gt" aria-live="polite"><b>DEMO-BOT</b><span id="gtext"></span></div></div>
         <div class="nodes" id="dnodes"></div>
       </div>
@@ -645,11 +649,11 @@ document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new D
 /* ===== "See it run": three demo workflows with sample data ===== */
 (function(){
 var FLOWS=[
- {id:"office",tab:"🏢 AI Office (multi-agent)",title:"One request → a team of AI agents",sub:"Claude Code · sub-agents · shared memory · dashboard",
-  nodes:[["💬","Request","\"Find me 5 video editing jobs\"",0],["🧑‍💼","Boss agent","plans + delegates",5800],["🔎","Job Hunter agent","searches + scores jobs",48000],["✍️","Proposal writer","5 tailored proposals",14500],["📄","Resume Builder","tailors resume per job",9200],["🧠","Shared memory","saves to brain/",40],["📊","Dashboard","job cards updated",320],["✅","Human review","Ryan approves + submits",0]],
-  log:[["Request received from Ryan"],["Boss: task split into search → write → tailor; profile loaded from brain/"],["Job Hunter: 28 posts read, 2 skipped (already applied), 5 scored 7+/10"],["Proposal writer: 5 proposals drafted, code words found (\"Apple\", \"GOAL\")"],["Resume Builder: 2 resumes tailored to job requirements"],["Memory: brain/job-history.md and jobs/tracker.md updated"],["Dashboard: 5 job cards added to \"To review\""],["Waiting for human approval. Agents never submit on their own."]],
-  out:{request:"Find me 5 video editing jobs on OnlineJobs.ph",agents:["boss","job-hunter","proposal-writer","resume-builder"],jobs_read:28,skipped:{already_applied:2},saved:[{title:"Video Ad Editor (CapCut + AI)",score:9,code_word:"Apple"},{title:"AI Expert Video Editor",score:8,code_word:"GOAL"},{title:"YouTube + Reels Editor (UK)",score:8},{title:"Short Form Editor & Manager",score:8},{title:"Senior AI Video Editor",score:7}],memory_files:["brain/job-history.md","jobs/tracker.md"],status:"waiting_for_human_review"},
-  code:"---\nname: job-hunter\ndescription: Finds and ranks freelance jobs, flags scams,\n  and drafts tailored proposals. Never submits applications.\ntools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch\n---\n\nYou are the Job Hunter of the Freelance Office.\n\n## Before anything\nRead brain/profile.md, brain/job-history.md and the niche file.\n\n## For each job post\n1. Score fit 1-10 and explain why.\n2. Find code words and instructions. Missing them = rejection.\n3. Check red flags (fees, Telegram first, too-good pay).\n4. If score >= 7: write a 120-200 word proposal.\n5. Save to jobs/proposals/ and add a row to jobs/tracker.md.\n\n## Never\n- Submit, send or apply. A human reviews and submits."},
+ {id:"office",tab:"🏢 AI social media team",title:"One brief → a week of posts, handled by AI agents",sub:"Claude Code agents · shared brand memory · Meta & TikTok APIs",
+  nodes:[["💬","Client brief","\"Launch week for a coffee shop\"",0],["🧭","Strategist agent","weekly content plan",6200],["🔎","Trend Scout agent","trending sounds + hashtags",24000],["✍️","Copywriter agent","captions + hooks",8800],["🎬","Video Editor agent","3 reels, auto-captions",96000],["🎨","Designer agent","carousel + story graphics",17500],["✅","Human approval","you approve every post",0],["📅","Scheduler agent","FB · IG · TikTok",1300],["💬","Community agent","drafts replies to comments",2600],["📊","Analyst agent","weekly report",3400]],
+  log:[["Brief received: launch week, coffee shop, goal = foot traffic"],["Strategist: 7-day plan, 3 pillars (product, behind the scenes, offer)"],["Trend Scout: 4 trending sounds, 12 local hashtags saved to memory"],["Copywriter: 7 captions, 3 hook options each, brand voice applied"],["Video Editor: 3 reels cut, captions burned in, exported 9:16"],["Designer: 1 carousel (5 slides) + 2 story graphics"],["Approval: 7 posts approved by the human in charge"],["Scheduler: 7 posts queued (Meta Graph API + TikTok)"],["Community: 18 comments answered as drafts, 2 flagged for a human"],["Analyst: weekly report ready, best post = behind-the-scenes reel"]],
+  out:{brief:"Launch week for a coffee shop",team:["strategist","trend-scout","copywriter","video-editor","designer","scheduler","community","analyst"],plan:{days:7,pillars:["product","behind the scenes","offer"]},assets:{reels:3,carousels:1,stories:2,captions:7},approved_by:"human",scheduled:{facebook:7,instagram:7,tiktok:3},community:{replies_drafted:18,flagged_for_human:2},report:{best_post:"behind-the-scenes reel",next_week:"2 more BTS reels, post at 7am"}},
+  code:"---\nname: copywriter\ndescription: Writes captions and hooks in the brand voice\n  for every post in the weekly plan. Never posts.\ntools: Read, Write\n---\n\nYou are the Copywriter of the social media team.\n\n## Before writing\nRead brand/voice.md, plan/week.md and research/trends.md.\n\n## For each post\n1. Write 3 hook options, max 8 words each.\n2. Write one caption, max 150 words, one clear CTA.\n3. Pick 5-8 hashtags from trends.md.\n4. Save to drafts/captions.md for the Editor and Designer.\n\n## Never\n- Publish anything. A human approves every post first."},
  {id:"lead",tab:"⚡ AI lead pipeline",title:"New lead → CRM in seconds",sub:"n8n · Claude API · GoHighLevel · Airtable",
   nodes:[["📣","Facebook Lead Ad","trigger · new lead",0],["🔗","Webhook","POST /lead-intake",9],["🧹","Clean & dedupe","n8n Code node",14],["🧠","AI qualify","Claude API · score + tags",1850],["📇","GoHighLevel","create contact · pipeline stage",420],["🗂️","Airtable","sync row",310],["🔔","Notify sales","Slack + email",230]],
   log:[["Webhook received payload (412 bytes)"],["Normalized phone +1 (555) 010-2233, email lowercased"],["Duplicate check: no existing contact"],["Claude: intent=high, budget=$3k–5k, tags=[roof-repair, urgent]"],["GHL: contact created, moved to stage \"Hot lead\""],["Airtable: row added to Leads table"],["Slack #sales: \"🔥 Hot lead: Jane D. (roof repair)\""]],
@@ -669,9 +673,9 @@ var FLOWS=[
 ];
 /* DEMO-bot: plain-English guide for each workflow */
 var GUIDE={
- office:{intro:"This is my own AI office: a team of AI agents that work together on one request. Press ▶ Run workflow and I'll introduce each agent.",
-  steps:["Ryan types one request: \"Find me 5 video editing jobs.\"","The Boss agent reads his profile from shared memory and splits the work between the other agents.","The Job Hunter agent reads job posts, skips employers he already applied to, and scores the rest. Reading the web is the slowest part.","The Proposal writer drafts a tailored proposal for each good job and finds the code words clients hide in posts.","The Resume Builder tailors the resume to each job's requirements.","Everything is saved to shared memory, so every agent knows what was done.","The dashboard updates with 5 job cards to review.","A human always has the final say. The agents prepare; Ryan reviews and clicks submit."],
-  done:"Done in {t}. One request, four agents, five ready-to-review applications. I can build an AI team like this for your business. Check the Code tab to see a real agent file."},
+ office:{intro:"Meet an AI social media team. Each agent has one job, like a real team. Press ▶ Run workflow and watch them work in the office above.",
+  steps:["A client sends one short brief: launch week for a coffee shop.","The Strategist agent plans the whole week: what to post, when, and why.","The Trend Scout finds trending sounds and local hashtags. Browsing the web takes a while.","The Copywriter writes captions and hooks in the brand's voice.","The Video Editor cuts 3 reels and adds captions. Video is the slowest job, about a minute and a half.","The Designer makes a carousel and story graphics.","Nothing goes live without a human. You approve every post first.","The Scheduler posts to Facebook, Instagram and TikTok at the best times.","The Community agent drafts replies to comments and flags tricky ones for a human.","The Analyst writes a weekly report: what worked and what to post next."],
+  done:"Done in {t}. One brief became a full week of posts, replies and a report, with a human approving everything. Ryan can build a team like this for your brand. See a sample agent file in the Code tab."},
  lead:{intro:"This workflow catches every new lead and gets it to your sales team in seconds. Press ▶ Run workflow and I'll explain each step.",
   steps:["A customer fills in your Facebook lead form.","The form sends their details to the workflow instantly.","I tidy the phone and email and check they're not already in your CRM.","AI reads their message and scores how ready they are to buy. This is the slowest step, around 2 seconds.","The lead is saved in GoHighLevel, in the right pipeline stage.","A copy goes to Airtable for your reports.","Your sales team gets a Slack ping to call them now."],
   done:"Done in {t}. Form to CRM to sales alert, with no one copying data by hand. Open the Output tab to see the data, or Code to see how it's built."},
@@ -710,8 +714,9 @@ runBtn.addEventListener('click',function(){if(running)return;running=true;runBtn
   /* realistic time per step: its typical duration ±15%, different on every run */
   cur.nodes.forEach(function(n){var base=n[3]||0;dur.push(base?base*(0.85+Math.random()*0.3):0)});
   (function step(){
-    if(i>0){var prev=els[i-1],failed=cur.fail===i-1,d=dur[i-1],isLast=i===els.length&&cur.id==="office";prev.className='node '+(failed?'fail':isLast?'active':'done');prev.querySelector('.st').textContent=failed?'✗ 1 failed · '+fmt(d):isLast?'⏸ waiting for you':(d?'✓ '+fmt(d):'✓ trigger')}
-    if(i>=els.length){lastTotal=t;guide(GUIDE[cur.id].done.replace('{t}',fmt(t)));logHTML+='<span class="t">'+stamp(t)+'</span> '+(cur.fail!=null?'<span class="warn">■ Finished in '+fmt(t)+' · issue caught before release</span>':cur.id==="office"?'<span class="ok">■ Finished in '+fmt(t)+' · 5 applications ready for human review</span>':'<span class="ok">■ Finished in '+fmt(t)+' · all steps passed</span>')+'\n';show();running=false;runBtn.disabled=false;runBtn.textContent='↻ Run again';return}
+    if(i>0){var prev=els[i-1],failed=cur.fail===i-1,d=dur[i-1];prev.className='node '+(failed?'fail':'done');prev.querySelector('.st').textContent=failed?'✗ 1 failed · '+fmt(d):(d?'✓ '+fmt(d):(i-1===0?'✓ trigger':'✓ approved'))}
+    if(window.__office)window.__office(cur.id==="office"&&i<els.length?i:-1);
+    if(i>=els.length){lastTotal=t;guide(GUIDE[cur.id].done.replace('{t}',fmt(t)));logHTML+='<span class="t">'+stamp(t)+'</span> '+(cur.fail!=null?'<span class="warn">■ Finished in '+fmt(t)+' · issue caught before release</span>':cur.id==="office"?'<span class="ok">■ Finished in '+fmt(t)+' · week scheduled, report ready</span>':'<span class="ok">■ Finished in '+fmt(t)+' · all steps passed</span>')+'\n';show();running=false;runBtn.disabled=false;runBtn.textContent='↻ Run again';return}
     var el=els[i];el.className='node active';el.querySelector('.st').textContent='running…';
     guide('<span class="step">STEP '+(i+1)+'/'+els.length+'</span>'+esc(GUIDE[cur.id].steps[i]||''));
     t+=dur[i];var L=cur.log[i]||[""];
@@ -719,6 +724,57 @@ runBtn.addEventListener('click',function(){if(running)return;running=true;runBtn
     i++;timer=setTimeout(step,matchMedia('(prefers-reduced-motion: reduce)').matches?150:750)})();
 });
 draw();
+})();
+</script>
+
+<script>
+/* ===== Pixel isometric office for the AI social media team demo =====
+   Each node of the workflow maps to an agent. The active agent types, bounces and talks;
+   a little file flies from the previous agent to the next one when work is handed over. */
+(function(){
+var cv=document.getElementById('ofc'),wrap=document.getElementById('officewrap');if(!cv)return;
+var c=cv.getContext('2d');c.imageSmoothingEnabled=false;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var TW=46,TH=23,OX=320,OY=46;
+function iso(x,y){return[OX+(x-y)*TW/2,OY+(x+y)*TH/2]}
+function quad(p,f,s){c.beginPath();p.forEach(function(q,i){i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath();c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=1;c.stroke()}}
+function rgba(h,a){var n=parseInt(h.slice(1),16);return"rgba("+(n>>16&255)+","+(n>>8&255)+","+(n&255)+","+a+")"}
+var ROOMS=[{x:0,y:0,c:"#2f8fd8",n:"RESEARCH"},{x:3.2,y:0,c:"#d64f8a",n:"WRITERS"},{x:6.4,y:0,c:"#8b7cf6",n:"EDIT ROOM"},{x:0,y:4.4,c:"#f0b429",n:"DESIGN"},{x:3.2,y:4.4,c:"#34d399",n:"POSTING"},{x:6.4,y:4.4,c:"#38bdf8",n:"INSIGHTS"}];
+/* agents: [name, x, y, shirt, isHuman, room index or -1] */
+var AG=[["Client",4.6,3.6,"#e8eef9",1,-1],["Strategist",3.2,3.55,"#f28c28",0,-1],["Trend Scout",1.4,1.5,"#2f8fd8",0,0],["Copywriter",4.6,1.5,"#d64f8a",0,1],["Editor",7.8,1.5,"#8b7cf6",0,2],["Designer",1.4,5.9,"#f0b429",0,3],["You",6.0,3.55,"#e8eef9",1,-1],["Scheduler",4.6,5.9,"#34d399",0,4],["Community",7.2,5.6,"#38bdf8",0,5],["Analyst",8.6,6.4,"#7dd3fc",0,5]];
+var SAY=["New brief!","Planning the week","Finding trends","Writing captions","Cutting reels","Making graphics","Approved ✓","Scheduling posts","Replying…","Writing report"];
+var active=-1,prevActive=-1,packet=null,visible=true;
+function sprite(x,y,s,shirt,human,t,on,seed){
+  var bob=on?Math.round(Math.sin(t/110+seed)*1.6):Math.round(Math.sin(t/700+seed)*.6);y+=bob;
+  var P=function(col,px,py,w,h){c.fillStyle=col;c.fillRect(Math.round(x+px*s),Math.round(y+py*s),Math.ceil((w||1)*s),Math.ceil((h||1)*s))};
+  if(human){P("#2b2118",2,0,4,1);P("#2b2118",1,1,6,1);P("#e0a878",2,2,4,3);P("#2b2118",1,2,1,2)}
+  else{P("#c9d3e6",2,1,4,4);P("#0b1120",2.5,2,3,1.6);var blink=Math.floor(t/1700+seed)%6===0;if(!blink){P(shirt,2.8,2.3,.9,.9);P(shirt,4.3,2.3,.9,.9)}P("#8a98b4",3.6,-0.6,.6,1.6);P(on&&Math.floor(t/250)%2?shirt:"#3a3550",3.4,-1.2,1,.8)}
+  if(human){P("#1d1a24",3,3);P("#1d1a24",5,3)}
+  P(shirt,1,5,6,3);var arm=on?(Math.floor(t/120+seed)%2?-.5:.5):0;P("#c9d3e6",0,5+arm,1,2);P("#c9d3e6",7,5-arm,1,2);P("#2d2a3a",2,8,2,2);P("#2d2a3a",4,8,2,2);
+}
+function desk(x,y,col,on,t){quad([[x-17,y+1],[x,y-7],[x+17,y+1],[x,y+9]],"#8b6a4a");quad([[x-17,y+1],[x,y+9],[x,y+13],[x-17,y+5]],"#6f5338");quad([[x+17,y+1],[x,y+9],[x,y+13],[x+17,y+5]],"#5d452f");
+  c.fillStyle="#26232f";c.fillRect(x-7,y-15,14,9);c.fillStyle=on?(Math.floor(t/180)%2?col:rgba(col,.7)):"#3a3550";c.fillRect(x-5,y-13,10,5)}
+function bubble(x,y,txt){c.font="8px 'Geist Mono', monospace";var w=c.measureText(txt).width+12;var bx=Math.max(4,Math.min(cv.width-w-4,x-w/2)),by=y-20;
+  c.fillStyle="#efeaf6";c.fillRect(bx,by,w,15);c.fillRect(Math.round(x-2),by+15,4,3);c.fillStyle="#13111a";c.fillText(txt,bx+6,by+11)}
+function frame(t){
+  c.clearRect(0,0,cv.width,cv.height);
+  for(var gx=0;gx<9.6;gx++)for(var gy=0;gy<8;gy++)quad([iso(gx,gy),iso(gx+1,gy),iso(gx+1,gy+1),iso(gx,gy+1)],(gx+gy)%2?"#2a2540":"#231f36");
+  var H=34;quad([iso(0,0),iso(9.6,0),[iso(9.6,0)[0],iso(9.6,0)[1]-H],[iso(0,0)[0],iso(0,0)[1]-H]],"#3a3355");quad([iso(0,0),iso(0,8),[iso(0,8)[0],iso(0,8)[1]-H],[iso(0,0)[0],iso(0,0)[1]-H]],"#2f2a46");
+  var activeRoom=active>=0?AG[active][5]:-9;
+  ROOMS.forEach(function(r,i){var on=i===activeRoom;quad([iso(r.x+.1,r.y+.1),iso(r.x+3,r.y+.1),iso(r.x+3,r.y+3.4),iso(r.x+.1,r.y+3.4)],rgba(r.c,on?.38+.1*Math.sin(t/200):.13),rgba(r.c,on?1:.55));
+    var l=iso(r.x+1.6,r.y+3.1);c.font="7px 'Geist Mono', monospace";c.textAlign="center";c.fillStyle=rgba(r.c,on?1:.75);c.fillText(r.n,l[0],l[1]+10)});
+  c.textAlign="left";
+  var order=AG.map(function(a,i){return i}).sort(function(a,b){return(AG[a][1]+AG[a][2])-(AG[b][1]+AG[b][2])});
+  order.forEach(function(i){var a=AG[i],p=iso(a[1],a[2]),on=i===active;desk(p[0],p[1],a[3],on,t);sprite(p[0]+6,p[1]-30,2.4,a[3],a[4],t,on,i)});
+  if(packet){var k=Math.min(1,(t-packet.t0)/650),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,a=iso(AG[packet.from][1],AG[packet.from][2]),b=iso(AG[packet.to][1],AG[packet.to][2]);
+    var px=a[0]+(b[0]-a[0])*e,py=a[1]-34+(b[1]-a[1])*e-Math.sin(k*Math.PI)*36;c.fillStyle="#f28c28";c.fillRect(px-5,py-6,10,12);c.fillStyle="#fff7";c.fillRect(px-3,py-3,6,1.5);c.fillRect(px-3,py,6,1.5);if(k>=1)packet=null}
+  if(active>=0){var q=iso(AG[active][1],AG[active][2]);bubble(q[0]+15,q[1]-30,SAY[active]);var nm=AG[active][0];c.font="8px 'Geist Mono', monospace";c.fillStyle="#a59db5";c.fillText(nm.toUpperCase()+" · WORKING",12,cv.height-10)}
+  else{c.font="8px 'Geist Mono', monospace";c.fillStyle="#6b6577";c.fillText("8 AGENTS + 1 HUMAN · PRESS RUN",12,cv.height-10)}
+}
+window.__office=function(i){prevActive=active;active=i;if(i>=0&&prevActive>=0&&prevActive!==i)packet={from:prevActive,to:i,t0:performance.now()}};
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(cv);
+function loop(t){var tab=document.querySelector('#dtabs [aria-selected="true"]');var show=!tab||tab.dataset.i==="0";if(wrap.hidden===show)wrap.hidden=!show;if(show&&visible&&!document.hidden)frame(t);if(!reduce)requestAnimationFrame(loop)}
+requestAnimationFrame(loop);if(document.fonts)document.fonts.ready.then(function(){frame(performance.now())});
 })();
 </script>
 </body>
