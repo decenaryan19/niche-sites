@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ryan Decena | Fullstack VA · QA, Web &amp; AI Automation</title>
-<meta name="description" content="Fullstack virtual assistant from the Philippines: QA testing, frontend, backend and APIs, and AI automation (GoHighLevel, n8n, Make, Zapier, AI agents). Async, fixed-price, tested before handover.">
-<meta property="og:title" content="Ryan Decena | Fullstack VA">
-<meta property="og:description" content="Frontend, backend, QA testing and AI automation in one VA. Async, fixed-price, tested before it ships.">
+<title>Ryan Decena | AI Developer &amp; Automation Engineer</title>
+<meta name="description" content="AI developer and automation engineer from the Philippines. AI agents, LLM integrations (OpenAI, Claude) and multi-app automations with n8n, Make, Zapier and GoHighLevel. Former QA automation engineer: tested, monitored and documented.">
+<meta property="og:title" content="Ryan Decena | AI Developer &amp; Automation Engineer">
+<meta property="og:description" content="AI agents, LLM integrations and automations that remove manual work. Tested before they ship.">
 <meta property="og:image" content="https://ai.decenaryan.site/og.jpg">
 <meta property="og:url" content="https://ai.decenaryan.site/">
 <meta name="theme-color" content="#070b14">
@@ -163,7 +163,31 @@ footer{padding:34px 0 110px;color:var(--muted);font-size:14px;border-top:1px sol
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 
+/* RD-bot: hero assistant */
+.bot{position:absolute;z-index:3;right:max(20px,calc((100vw - 1180px)/2 + 40px));bottom:12%;width:300px;display:grid;justify-items:end;gap:10px}
+@media (max-width:900px){.bot{position:relative;right:auto;bottom:auto;width:auto;justify-items:start;margin-top:26px;grid-template-columns:auto 1fr;align-items:end}}
+.bot svg{width:120px;height:auto;filter:drop-shadow(0 18px 30px #38bdf833);animation:float 4s ease-in-out infinite;cursor:pointer}
+@media (max-width:900px){.bot svg{width:86px;grid-row:1}}
+@keyframes float{50%{transform:translateY(-10px)}}
+.bot .arm{transform-origin:86px 92px;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(-28deg)}20%,40%{transform:rotate(8deg)}}
+.chat{background:#0f1729f2;border:1px solid #38bdf855;border-radius:16px 16px 4px 16px;padding:14px;max-width:300px;box-shadow:0 18px 40px #000a;backdrop-filter:blur(10px)}
+@media (max-width:900px){.chat{border-radius:16px 16px 16px 4px}}
+.chat .who{font-family:var(--f-mono);font-size:11px;color:var(--cyan);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.chat .who i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.chat .msg{font-size:14px;line-height:1.5;min-height:42px}
+.chat .msg .cur{display:inline-block;width:7px;height:14px;background:var(--cyan);vertical-align:-2px;margin-left:2px;animation:blinkc 1s steps(1) infinite}
+@keyframes blinkc{50%{opacity:0}}
+.qs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.qs button{font:inherit;font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#ffffff08;color:#c6d2e8;cursor:pointer}
+.qs button:hover{border-color:var(--cyan);color:var(--ink)}
+.qs a{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--orange);color:#160b02;text-decoration:none;font-weight:600}
+
 /* floating dock + back to top */
+.dock .mini{width:40px;height:40px;flex:none}
+.dock.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:translate(-50%,0) scale(1)}40%{transform:translate(-50%,-8px) scale(1.04)}100%{transform:translate(-50%,0) scale(1)}}
+.dock .x{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer;padding:0 4px;line-height:1}
 .dock{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:50;transform:translate(-50%,150%);transition:transform .5s cubic-bezier(.2,1.2,.3,1);display:flex;align-items:center;gap:14px;background:#0f1729f0;backdrop-filter:blur(14px);border:1px solid #38bdf844;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 20px 50px #000b;max-width:calc(100vw - 32px)}
 .dock.show{transform:translate(-50%,0)}
 .dock p{font-size:14px;line-height:1.3;min-width:0}.dock p b{display:block;font-family:var(--f-display)}.dock p span{font-size:12px;color:var(--muted)}
@@ -181,8 +205,8 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 <div class="progress" id="progress"></div>
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 <nav class="top" id="nav"><div class="wrap">
-  <a class="brand" href="#top"><b>RD</b>Ryan Decena <span>/ fullstack VA</span></a>
-  <ul><li><a href="#stack">Stack</a></li><li><a href="#proof">Proof</a></li><li><a href="#async">How I work</a></li><li><a href="#packages">Packages</a></li><li><a href="#experience">Experience</a></li></ul>
+  <a class="brand" href="#top"><b>RD</b>Ryan Decena <span>/ AI developer</span></a>
+  <ul><li><a href="#systems">AI systems</a></li><li><a href="#stack">Skills</a></li><li><a href="#async">How I work</a></li><li><a href="#packages">Packages</a></li><li><a href="#experience">Experience</a></li></ul>
   <a class="btn pri sm" href="#contact">Send a brief</a>
 </div></nav>
 
@@ -190,11 +214,19 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 <header class="hero">
   <canvas id="gl" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="mono reveal">Fullstack VA · QA · Web · AI automation</div>
-    <h1 id="headline">One VA for your whole stack. <em>Tested before it ships.</em></h1>
-    <p class="lead reveal">Frontend, backend, QA testing and AI automation in one person. I work async on fixed-price deliverables and send Loom updates instead of filling your calendar with meetings.</p>
-    <div class="cta reveal"><a class="btn pri" href="#contact">Send me your brief →</a><a class="btn ghost" href="#proof">See the proof</a></div>
+    <div class="mono reveal">AI developer · Automation engineer</div>
+    <h1 id="headline">AI agents that take the manual work. <em>Tested before they ship.</em></h1>
+    <p class="lead reveal">I build AI agents, LLM integrations and multi-app automations in Python, JavaScript, n8n, Make and Zapier. As a former QA automation engineer, everything I ship is tested, monitored for failures and documented for your team.</p>
+    <div class="cta reveal"><a class="btn pri" href="#contact">Send me your brief →</a><a class="btn ghost" href="#systems">See the AI systems</a></div>
     <div class="badges reveal"><span><i></i>Available now</span><span>US / UK hours</span><span>Async · Loom updates</span><span>Paid via Wise</span></div>
+  </div>
+  <div class="bot" id="bot">
+    <div class="chat" role="log" aria-live="polite">
+      <div class="who"><i></i>RD-BOT · RYAN'S ASSISTANT</div>
+      <div class="msg" id="botmsg"></div>
+      <div class="qs" id="botqs"></div>
+    </div>
+    <div id="botart"></div>
   </div>
   <div class="scrollhint">SCROLL</div>
 </header>
@@ -203,49 +235,66 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
   <div class="metrics reveal">
     <div class="metric"><b><span data-count="80" data-prefix="−">0</span>%</b><span>regression runtime cut at Globe Telecom</span></div>
     <div class="metric"><b><span data-count="100">0</span></b><span>Google PageSpeed score on a client site</span></div>
-    <div class="metric"><b><span data-count="4">0</span></b><span>layers: QA, frontend, backend, automation</span></div>
-    <div class="metric"><b><span data-count="9">0</span>+</b><span>live client websites and funnels</span></div>
+    <div class="metric"><b><span data-count="3">0</span></b><span>AI systems built and running</span></div>
+    <div class="metric"><b><span data-count="4">0</span>+ yrs</b><span>building, testing and automating</span></div>
   </div>
 </div>
 <div class="marq" aria-label="Tools I use"><div class="row" id="marqrow"></div></div>
 
+<section id="systems"><div class="wrap">
+  <div class="mono reveal">AI systems I've built</div>
+  <h2 class="reveal">Real systems, running today</h2>
+  <p class="intro reveal">Three AI systems I designed, built and tested end to end.</p>
+  <div class="cases">
+    <article class="case wide reveal" style="--c:var(--orange)"><span class="tag">01 · Multi-agent AI office</span><h3>A team of AI agents that runs my freelance business</h3><p>Built with Claude Code: a job hunter, content creator, resume builder and web builder that share one memory layer and hand work to each other, with a dashboard for tracking jobs.</p>
+      <div class="flow"><span>Brief</span><i>→</i><span>Boss agent</span><i>→</i><span>Specialist agents</span><i>→</i><span>Shared memory</span><i>→</i><span>Dashboard</span></div>
+      <div class="chips"><span>Claude Code</span><span>multi-agent orchestration</span><span>shared memory</span><span>prompt engineering</span><span>dashboard</span></div></article>
+    <article class="case reveal" style="--c:var(--cyan)"><span class="tag">02 · AI lead pipeline</span><h3>No lead dropped between apps</h3><p>Leads from forms and ads flow through webhooks into n8n, get processed with AI model steps, are routed into GoHighLevel pipelines and synced to Airtable.</p>
+      <div class="chips"><span>n8n</span><span>webhooks</span><span>REST APIs</span><span>JSON</span><span>OpenAI / Claude APIs</span><span>GoHighLevel</span><span>Airtable</span></div></article>
+    <article class="case wide reveal" style="--c:var(--violet)"><span class="tag">03 · AI content production</span><h3>From brief to AI assets, automatically</h3><p>n8n workflows that take a brief, generate video and image assets with AI models, and process them for review, replacing slow manual asset creation for content teams.</p>
+      <div class="flow"><span>Brief</span><i>→</i><span>n8n</span><i>→</i><span>AI image / video models</span><i>→</i><span>Processing</span><i>→</i><span>Review</span></div>
+      <div class="chips"><span>n8n</span><span>AI image &amp; video models</span><span>automated content pipeline</span></div></article>
+    <article class="case reveal" style="--c:var(--green)"><span class="tag">How I ship</span><h3>Tested, monitored, documented</h3><p>Every system gets test runs with real-looking data, failure alerts, and a written handover plus a Loom walkthrough.</p>
+      <div class="links"><a class="btn ghost sm" href="https://www.loom.com/share/91a718c3711f41ccbae9c949c18e4f8a" target="_blank" rel="noopener">Loom walkthrough ↗</a><a class="btn ghost sm" href="https://github.com/decenaryan19" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+  </div>
+</div></section>
+
 <section class="stack-sec" id="stack">
   <div class="wrap stack-head">
-    <div class="mono reveal">The stack</div>
-    <h2 class="reveal">Four layers. One person who tests all of them.</h2>
-    <p class="intro reveal">Most teams hire a developer, a tester and an automation person, then spend the week in meetings between them. I cover all four layers and hand over work that has already been tested.</p>
+    <div class="mono reveal">Technical skills</div>
+    <h2 class="reveal">Five layers. One engineer who tests all of them.</h2>
+    <p class="intro reveal">I take a project from idea to deployment on my own: the AI, the integrations, the code, the deploy and the tests.</p>
   </div>
   <div class="stack-track" id="track">
-    <article class="layer" style="--c:var(--green)"><div class="glyph">QA</div><div class="num">01 / QA TESTING</div><h3>Testing &amp; quality</h3><p>Former QA automation engineer at Sun Life Financial and Globe Telecom.</p>
-      <ul><li>End-to-end test suites for web and mobile</li><li>Regression, API and load testing</li><li>Bug reports with steps, video and severity</li></ul>
-      <div class="chips"><span>Playwright</span><span>Cypress</span><span>Selenium</span><span>Appium</span><span>Robot Framework</span><span>Postman</span><span>LoadRunner</span></div></article>
-    <article class="layer" style="--c:var(--cyan)"><div class="glyph">UI</div><div class="num">02 / FRONTEND</div><h3>Websites &amp; landing pages</h3><p>Fast, mobile-first sites that load before visitors lose interest.</p>
-      <ul><li>Responsive builds and redesigns</li><li>Landing pages and GHL funnels</li><li>PageSpeed and technical SEO fixes</li></ul>
-      <div class="chips"><span>HTML/CSS/JS</span><span>React</span><span>Vue</span><span>Tailwind</span><span>WordPress</span><span>Elementor</span></div></article>
-    <article class="layer" style="--c:var(--violet)"><div class="glyph">API</div><div class="num">03 / BACKEND &amp; APIS</div><h3>Backend, APIs &amp; data</h3><p>The plumbing behind the page: data, integrations and deployments.</p>
-      <ul><li>REST and GraphQL integrations, webhooks</li><li>PHP and Python work, Odoo modules</li><li>Deploys, DNS and caching on Cloudflare</li></ul>
-      <div class="chips"><span>PHP</span><span>Python</span><span>REST</span><span>GraphQL</span><span>Airtable</span><span>GitHub</span><span>Cloudflare</span><span>Vercel</span></div></article>
-    <article class="layer" style="--c:var(--orange)"><div class="glyph">AI</div><div class="num">04 / AI AUTOMATION</div><h3>AI automation &amp; agents</h3><p>Workflows that capture, route and follow up without anyone touching them.</p>
-      <ul><li>GoHighLevel pipelines, workflows and funnels</li><li>n8n, Make and Zapier integrations</li><li>AI agents built with Claude Code and LLM APIs</li></ul>
-      <div class="chips"><span>GoHighLevel</span><span>n8n</span><span>Make.com</span><span>Zapier</span><span>OpenAI</span><span>Claude</span><span>Claude Code</span></div></article>
+    <article class="layer" style="--c:var(--orange)"><div class="glyph">AI</div><div class="num">01 / AI &amp; LLMS</div><h3>AI agents &amp; LLMs</h3><p>Agents and LLM features that do real work, not demos.</p>
+      <ul><li>AI agents and multi-agent systems</li><li>OpenAI and Claude API integration</li><li>Prompt engineering and AI content generation</li></ul>
+      <div class="chips"><span>Claude Code</span><span>OpenAI API</span><span>Claude API</span><span>multi-agent</span><span>prompt engineering</span></div></article>
+    <article class="layer" style="--c:var(--cyan)"><div class="glyph">API</div><div class="num">02 / AUTOMATION &amp; INTEGRATIONS</div><h3>Automations &amp; integrations</h3><p>Apps that talk to each other, so nobody copies data by hand.</p>
+      <ul><li>n8n, Make.com and Zapier workflows</li><li>APIs, webhooks, JSON, REST and GraphQL</li><li>GoHighLevel CRM and Airtable</li></ul>
+      <div class="chips"><span>n8n</span><span>Make.com</span><span>Zapier</span><span>webhooks</span><span>REST</span><span>GraphQL</span><span>GoHighLevel</span><span>Airtable</span></div></article>
+    <article class="layer" style="--c:var(--violet)"><div class="glyph">{ }</div><div class="num">03 / LANGUAGES &amp; FULL-STACK</div><h3>Code &amp; full-stack</h3><p>When no-code isn't enough, I write the code.</p>
+      <ul><li>Python and JavaScript for scripts and services</li><li>PHP and Java when the project needs it</li><li>Responsive front ends and WordPress</li></ul>
+      <div class="chips"><span>Python</span><span>JavaScript</span><span>PHP</span><span>Java</span><span>HTML/CSS</span><span>React</span><span>Vue</span><span>Tailwind</span><span>WordPress</span></div></article>
+    <article class="layer" style="--c:var(--pink)"><div class="glyph">CI</div><div class="num">04 / DEPLOYMENT &amp; TOOLS</div><h3>Deploy &amp; ship</h3><p>From repo to live, with the tools teams already use.</p>
+      <ul><li>GitHub and CI/CD</li><li>Vercel and Cloudflare deployments</li><li>AI coding tools for faster delivery</li></ul>
+      <div class="chips"><span>GitHub</span><span>CI/CD</span><span>Vercel</span><span>Cloudflare</span><span>Cursor AI</span><span>Lovable</span><span>Postman</span><span>Jira</span></div></article>
+    <article class="layer" style="--c:var(--green)"><div class="glyph">QA</div><div class="num">05 / TESTING &amp; RELIABILITY</div><h3>Tested &amp; reliable</h3><p>Former QA automation engineer at Sun Life Financial and Globe Telecom.</p>
+      <ul><li>End-to-end, regression and load testing</li><li>Debugging failed triggers and missing data</li><li>Documentation your team can follow</li></ul>
+      <div class="chips"><span>Playwright</span><span>Cypress</span><span>Selenium</span><span>Appium</span><span>Robot Framework</span><span>LoadRunner / VuGen</span></div></article>
   </div>
 </section>
 
 <section id="proof"><div class="wrap">
-  <div class="mono reveal">Proof</div>
-  <h2 class="reveal">Things I've built and tested</h2>
-  <p class="intro reveal">Client details stay private, so most of these describe the problem, the build and the result.</p>
+  <div class="mono reveal">More proof</div>
+  <h2 class="reveal">Reliability you can check</h2>
+  <p class="intro reveal">Results from my QA, CRM and web work. Client details stay private.</p>
   <div class="cases">
-    <article class="case wide reveal" style="--c:var(--orange)"><span class="tag">AI automation · GHL</span><h3>Agency lead pipeline with zero dropped leads</h3><p>Leads came in from several apps and some never reached the CRM. I connected them through webhooks and REST payloads into GHL pipelines, external databases, AI models and Airtable.</p>
-      <div class="flow"><span>Form / ad</span><i>→</i><span>Webhook</span><i>→</i><span>n8n</span><i>→</i><span>GHL pipeline</span><i>→</i><span>Airtable</span><i>→</i><span>Follow-up</span></div></article>
     <article class="case reveal" style="--c:var(--green)"><span class="tag">QA · Globe Telecom</span><div class="big">−80%</div><h3>Regression runtime</h3><p>Automated web and mobile regression with Java, Selenium and Robot Framework.</p></article>
     <article class="case reveal" style="--c:var(--green)"><span class="tag">QA · Sun Life Financial</span><h3>Fintech test suites</h3><p>End-to-end suites in Playwright and Cypress, plus load testing with LoadRunner and VuGen.</p></article>
     <article class="case reveal" style="--c:var(--cyan)"><span class="tag">Frontend</span><div class="big" style="color:var(--cyan)">100</div><h3>PageSpeed score</h3><p>Script optimization, minification and caching on a client build.</p></article>
     <article class="case reveal" style="--c:var(--violet)"><span class="tag">Backend · CRM</span><h3>GHL governance &amp; RBAC</h3><p>Sub-account governance, user permissions, role-based access and security audits across an agency.</p></article>
-    <article class="case wide reveal" style="--c:var(--orange)"><span class="tag">AI agents</span><h3>My own AI office of agents</h3><p>A team of AI agents in Claude Code (job research, proposals, resumes, content and website builds) that share one memory and report to a live dashboard. I use it to run my own freelance business, and I can build the same kind of system for yours.</p>
-      <div class="flow"><span>Brief</span><i>→</i><span>Boss agent</span><i>→</i><span>Specialist agents</span><i>→</i><span>Shared memory</span><i>→</i><span>Review</span></div></article>
-    <article class="case reveal" style="--c:var(--cyan)"><span class="tag">Live work</span><h3>Websites &amp; funnels</h3><p>Open them and test them yourself.</p>
-      <div class="links"><a class="btn ghost sm" href="https://rhinodecks.ca/" target="_blank" rel="noopener">Rhino Decks ↗</a><a class="btn ghost sm" href="https://bcbuildingdoctors.ca/" target="_blank" rel="noopener">BC Building Doctors ↗</a><a class="btn ghost sm" href="https://therecapgroup.com/" target="_blank" rel="noopener">The Recap Group ↗</a><a class="btn ghost sm" href="https://app.gohighlevel.com/v2/preview/2akWfqTkj8evYn5LhoWl" target="_blank" rel="noopener">GHL gym funnel ↗</a><a class="btn ghost sm" href="https://www.loom.com/share/91a718c3711f41ccbae9c949c18e4f8a" target="_blank" rel="noopener">Loom walkthrough ↗</a></div></article>
+    <article class="case wide reveal" style="--c:var(--cyan)"><span class="tag">Full-stack · live work</span><h3>Websites &amp; funnels</h3><p>Open them and test them yourself.</p>
+      <div class="links"><a class="btn ghost sm" href="https://rhinodecks.ca/" target="_blank" rel="noopener">Rhino Decks ↗</a><a class="btn ghost sm" href="https://bcbuildingdoctors.ca/" target="_blank" rel="noopener">BC Building Doctors ↗</a><a class="btn ghost sm" href="https://therecapgroup.com/" target="_blank" rel="noopener">The Recap Group ↗</a><a class="btn ghost sm" href="https://app.gohighlevel.com/v2/preview/2akWfqTkj8evYn5LhoWl" target="_blank" rel="noopener">GHL gym funnel ↗</a></div></article>
   </div>
 </div></section>
 
@@ -274,10 +323,10 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
   <h2 class="reveal">Pick a deliverable</h2>
   <p class="intro reveal">Every package is fixed-price after a quick brief. Not sure which one? Send the problem and I'll suggest one.</p>
   <div class="pk">
-    <article class="pack reveal"><div class="ico">🧪</div><h3>QA test suite</h3><p>Automated tests for your web app or site.</p><ul><li>Playwright or Cypress suite</li><li>Critical user flows covered</li><li>Bug report with videos</li></ul><div class="out">OUTPUT: tests + report</div></article>
-    <article class="pack reveal"><div class="ico">🖥️</div><h3>Website build or fix</h3><p>A new page or a faster, cleaner site.</p><ul><li>Landing page or full site</li><li>Mobile-first, SEO basics</li><li>PageSpeed improvements</li></ul><div class="out">OUTPUT: live site + Loom</div></article>
-    <article class="pack reveal"><div class="ico">⚙️</div><h3>Automation setup</h3><p>GHL, n8n, Make or Zapier workflows.</p><ul><li>Lead capture to follow-up</li><li>App integrations and webhooks</li><li>Tested with sample data</li></ul><div class="out">OUTPUT: workflow + docs</div></article>
     <article class="pack reveal"><div class="ico">🤖</div><h3>AI agent build</h3><p>An AI assistant or agent team for a real task.</p><ul><li>Research, drafting or triage agents</li><li>Connected to your tools</li><li>Guardrails and human review</li></ul><div class="out">OUTPUT: agent + guide</div></article>
+    <article class="pack reveal"><div class="ico">⚙️</div><h3>Automation setup</h3><p>n8n, Make, Zapier or GHL workflows.</p><ul><li>Lead capture to follow-up</li><li>App integrations and webhooks</li><li>Tested with sample data</li></ul><div class="out">OUTPUT: workflow + docs</div></article>
+    <article class="pack reveal"><div class="ico">🧠</div><h3>LLM integration</h3><p>Add OpenAI or Claude to an app or workflow.</p><ul><li>Summaries, drafting, classification</li><li>Prompts tested on real examples</li><li>Cost and failure handling</li></ul><div class="out">OUTPUT: feature + docs</div></article>
+    <article class="pack reveal"><div class="ico">🧪</div><h3>QA test suite</h3><p>Automated tests for your web app or site.</p><ul><li>Playwright or Cypress suite</li><li>Critical user flows covered</li><li>Bug report with videos</li></ul><div class="out">OUTPUT: tests + report</div></article>
   </div>
 </div></section>
 
@@ -285,8 +334,9 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
   <div class="mono reveal">Experience</div>
   <h2 class="reveal">Where the skills come from</h2>
   <div class="xp">
-    <div class="xrow reveal"><span class="when">2025 – 2026</span><h3>GHL &amp; AI Automation Specialist<small>Freelance · International clients</small></h3><p>Multi-app workflows and CRM infrastructure in GoHighLevel, n8n, Make and Zapier; webhooks and APIs into databases, AI models and Airtable; sub-accounts, permissions and RBAC.</p></div>
-    <div class="xrow reveal"><span class="when">2023 – 2025</span><h3>Web Designer &amp; Developer<small>Freelance · International clients</small></h3><p>Responsive sites in HTML/CSS/JS, PHP, React, Vue and WordPress/Elementor; 100% PageSpeed on a project; GitHub and Cloudflare deployments.</p></div>
+    <div class="xrow reveal"><span class="when">2025 – 2026</span><h3>AI &amp; Automation Engineer<small>Freelance · International clients</small></h3><p>Multi-app automations and CRM infrastructure with n8n, Make, Zapier and GoHighLevel; wrote and debugged webhook and REST payloads into databases, AI models and Airtable; sub-account governance, RBAC and security audits.</p></div>
+    <div class="xrow reveal"><span class="when">2024 – 2026</span><h3>AI Content Workflows<small>Freelance · International clients</small></h3><p>n8n workflows that generate and process AI video and image assets for content production.</p></div>
+    <div class="xrow reveal"><span class="when">2023 – 2025</span><h3>Full-stack Web Developer<small>Freelance · International clients</small></h3><p>Responsive sites and interfaces with JavaScript, PHP, React, Vue and WordPress; GitHub and Cloudflare deployments; 100% Google PageSpeed on a project.</p></div>
     <div class="xrow reveal"><span class="when">2024 – 2025</span><h3>QA Automation Engineer<small>Sun Life Financial</small></h3><p>End-to-end test suites with Playwright and Cypress for fintech apps; load testing with LoadRunner and VuGen.</p></div>
     <div class="xrow reveal"><span class="when">2023 – 2024</span><h3>QA Automation Engineer<small>Globe Telecom</small></h3><p>Web and mobile regression with Java, Selenium and Robot Framework, cutting regression runtime by 80%.</p></div>
     <div class="xrow reveal"><span class="when">2022 – 2023</span><h3>Programmer<small>Sky Cable</small></h3><p>Odoo HRMS and inventory modules in Python/XML, data migration and debugging.</p></div>
@@ -310,7 +360,7 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
   <span class="others"><a href="https://decenaryan.site">Main site</a><a href="https://video.decenaryan.site">Video editing</a><a href="https://smm.decenaryan.site">Social media</a></span>
 </div></footer>
 
-<div class="dock" id="dock"><p><b>Need something built &amp; tested?</b><span>Send a brief, get a fixed quote.</span></p><a class="btn pri sm" href="#contact">Send a brief</a></div>
+<div class="dock" id="dock" role="status"><span class="mini" id="dockbot"></span><p><b id="docktitle">Need an AI agent or automation?</b><span id="docksub">Send a brief, get a fixed quote.</span></p><a class="btn pri sm" href="#contact">Connect with me</a><button class="x" type="button" id="dockx" aria-label="Hide this message">×</button></div>
 <button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
@@ -391,11 +441,54 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.3}});
 }else{document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=(el.dataset.prefix||'')+el.dataset.count})}
 
+/* ---------- RD-bot: a robot assistant in the hero (scripted answers) ---------- */
+function robot(w,wave){return '<svg viewBox="0 0 120 150" width="'+w+'" aria-hidden="true" class="rbt">'+
+  '<line x1="60" y1="8" x2="60" y2="24" stroke="#8a98b4" stroke-width="3"/><circle cx="60" cy="8" r="6" fill="#f28c28"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>'+
+  '<rect x="22" y="24" width="76" height="58" rx="18" fill="#dfe7f5"/><rect x="22" y="24" width="76" height="58" rx="18" fill="url(#rg)"/>'+
+  '<rect x="31" y="36" width="58" height="32" rx="12" fill="#0b1120"/>'+
+  '<g class="eyes"><circle cx="48" cy="52" r="6" fill="#38bdf8"/><circle cx="72" cy="52" r="6" fill="#38bdf8"/><circle class="pup" cx="48" cy="52" r="2.6" fill="#e8eef9"/><circle class="pup" cx="72" cy="52" r="2.6" fill="#e8eef9"/></g>'+
+  '<path d="M50 62 Q60 68 70 62" stroke="#34d399" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+
+  '<rect x="14" y="44" width="8" height="18" rx="4" fill="#b9c5da"/><rect x="98" y="44" width="8" height="18" rx="4" fill="#b9c5da"/>'+
+  '<rect x="34" y="86" width="52" height="40" rx="12" fill="#cdd8ea"/><rect x="48" y="96" width="24" height="12" rx="4" fill="#0b1120"/><rect x="52" y="100" width="16" height="4" rx="2" fill="#34d399"><animate attributeName="width" values="4;16;4" dur="1.8s" repeatCount="indefinite"/></rect>'+
+  '<rect x="18" y="90" width="12" height="28" rx="6" fill="#b9c5da"/>'+
+  (wave?'<g class="arm"><rect x="88" y="62" width="12" height="32" rx="6" fill="#b9c5da"/><circle cx="94" cy="60" r="8" fill="#cdd8ea"/></g>':'<rect x="90" y="90" width="12" height="28" rx="6" fill="#b9c5da"/>')+
+  '<rect x="42" y="126" width="12" height="16" rx="5" fill="#8a98b4"/><rect x="66" y="126" width="12" height="16" rx="5" fill="#8a98b4"/>'+
+  '<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".6"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".15"/></linearGradient></defs></svg>'}
+document.getElementById('botart').innerHTML=robot(120,true);
+document.getElementById('dockbot').innerHTML=robot(40,false);
+var msgEl=document.getElementById('botmsg'),qsEl=document.getElementById('botqs'),typing=null;
+function say(text){clearInterval(typing);var i=0;if(reduce){msgEl.textContent=text;return}msgEl.textContent='';var c=document.createElement('span');c.className='cur';
+  typing=setInterval(function(){i+=2;msgEl.textContent=text.slice(0,i);msgEl.appendChild(c);if(i>=text.length){clearInterval(typing);setTimeout(function(){c.remove()},900)}},22)}
+var QA={
+  build:{q:"What can Ryan build?",a:"AI agents, OpenAI and Claude features, and automations in n8n, Make, Zapier and GoHighLevel. He also writes the code and the tests around them."},
+  work:{q:"Show me real work",a:"Taking you to 3 AI systems Ryan built and runs today.",go:"#systems"},
+  how:{q:"How does he work?",a:"Async. You send a brief, he replies with a fixed quote, then delivers tested work with a Loom walkthrough. A call only if you want one."},
+  price:{q:"How much?",a:"Fixed price per project, quoted after a short brief. No hourly surprises."},
+  test:{q:"Why the QA background?",a:"He was a QA automation engineer at Sun Life and Globe Telecom, so every automation is tested with real-looking data before handover."}
+};
+function menu(skip){qsEl.innerHTML='';Object.keys(QA).forEach(function(k){if(k===skip)return;var b=document.createElement('button');b.type='button';b.textContent=QA[k].q;b.onclick=function(){answer(k)};qsEl.appendChild(b)});
+  var a=document.createElement('a');a.href='#contact';a.textContent='Connect with Ryan →';a.onclick=function(e){e.preventDefault();go('#contact')};qsEl.appendChild(a)}
+function go(id){lenis?lenis.scrollTo(id,{offset:-70}):document.querySelector(id).scrollIntoView({behavior:'smooth'})}
+function answer(k){say(QA[k].a);menu(k);if(QA[k].go)setTimeout(function(){go(QA[k].go)},1200)}
+say("Hi! I'm RD-bot, Ryan's assistant 👋 Ask me anything about his work.");menu();
+var botSvg=document.querySelector('#botart svg');botSvg.addEventListener('click',function(){say("Beep! Ryan builds bots like me. Want one for your business?")});
+if(fine&&!reduce)addEventListener('pointermove',function(e){document.querySelectorAll('.rbt').forEach(function(s){var r=s.getBoundingClientRect();if(!r.width)return;var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.35),d=Math.hypot(dx,dy)||1;
+  s.querySelectorAll('.pup').forEach(function(p){p.setAttribute('transform','translate('+(dx/d*3).toFixed(2)+' '+(dy/d*3).toFixed(2)+')')})})},{passive:true});
+
 /* cursor glow, nav, dock, back to top */
 var cur=document.getElementById('cursor');if(fine&&!reduce)addEventListener('pointermove',function(e){cur.style.transform='translate('+(e.clientX-170)+'px,'+(e.clientY-170)+'px)'},{passive:true});
-var nav=document.getElementById('nav'),dock=document.getElementById('dock'),tt=document.getElementById('totop'),contact=document.getElementById('contact'),nearContact=false;
+var nav=document.getElementById('nav'),dock=document.getElementById('dock'),tt=document.getElementById('totop'),contact=document.getElementById('contact'),nearContact=false,dockHidden=false;
 new IntersectionObserver(function(es){nearContact=es[0].isIntersecting;ui()},{threshold:.15}).observe(contact);
-function ui(){var y=window.scrollY;nav.classList.toggle('solid',y>40);dock.classList.toggle('show',y>innerHeight*.8&&!nearContact);tt.classList.toggle('show',y>600)}
+/* a new "connect" message pops up as each section comes into view */
+var POP={systems:["Like these AI systems?","I can build one for your business."],stack:["Need someone who codes and tests?","One engineer, five layers."],proof:["Want automations that don't break?","Tested before they ship."],async:["No meetings needed.","Send a brief, get a fixed quote."],packages:["Pick a package.","I'll reply with scope, price and date."],experience:["4+ years building and testing.","Let's talk about your project."]};
+var lastPop="";
+var popIO=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;var id=e.target.id,m=POP[id];if(!m||id===lastPop)return;lastPop=id;dockHidden=false;
+  document.getElementById('docktitle').textContent=m[0];document.getElementById('docksub').textContent=m[1];ui();
+  dock.classList.remove('pop');void dock.offsetWidth;dock.classList.add('pop')})},{rootMargin:'-45% 0px -45% 0px',threshold:0});
+Object.keys(POP).forEach(function(id){var el=document.getElementById(id);if(el)popIO.observe(el)});
+document.getElementById('dockx').addEventListener('click',function(){dockHidden=true;ui()});
+function ui(){var y=window.scrollY;nav.classList.toggle('solid',y>40);dock.classList.toggle('show',y>innerHeight*.8&&!nearContact&&!dockHidden);tt.classList.toggle('show',y>600)}
 addEventListener('scroll',ui,{passive:true});ui();
 tt.addEventListener('click',function(){lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:'smooth'})});
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400)},function(){})})});
