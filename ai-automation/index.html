@@ -221,6 +221,12 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 .pane{margin:0;padding:16px;font-family:var(--f-mono);font-size:12.5px;line-height:1.65;color:#c6d2e8;overflow:auto;max-height:430px;white-space:pre-wrap;word-break:break-word}
 .pane .t{color:#5b6b8c}.pane .ok{color:var(--green)}.pane .warn{color:var(--orange)}.pane .err{color:var(--pink)}.pane .k{color:var(--cyan)}.pane .s{color:#fbbf77}.pane .c{color:#5b6b8c}
 .demo-note{font-size:13px;color:var(--muted);padding:12px 16px;border-top:1px solid var(--line)}
+.guide{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px}
+.guide .gb{flex:none;width:52px;animation:float 3.4s ease-in-out infinite}
+.guide .gb svg{width:52px;height:auto}
+.guide .gt{flex:1;min-width:0;background:#0b1120;border:1px solid #34d39955;border-radius:14px 14px 14px 4px;padding:11px 14px;font-size:14.5px;line-height:1.55;color:#d4dcec;min-height:64px}
+.guide .gt b{display:block;font-family:var(--f-mono);font-size:12px;font-weight:500;color:var(--green);margin-bottom:3px}
+.guide .gt .step{font-family:var(--f-mono);font-size:12px;color:var(--cyan);margin-right:6px}
 
 /* a small AI helper in every section */
 .secbot{display:flex;align-items:flex-end;gap:12px;margin:4px 0 10px}
@@ -364,6 +370,7 @@ footer a,.row a{display:inline-block;padding:8px 2px}
     <div class="dbody">
       <div class="canvas">
         <div class="dhead"><h3 id="dtitle"></h3><button class="run" id="drun" type="button">▶ Run workflow</button></div>
+        <div class="guide"><div class="gb" id="gbot"></div><div class="gt" aria-live="polite"><b>DEMO-BOT</b><span id="gtext"></span></div></div>
         <div class="nodes" id="dnodes"></div>
       </div>
       <div class="side">
@@ -576,6 +583,7 @@ function robot(w,wave,eye,light){eye=eye||'#38bdf8';light=light||'#f28c28';retur
   '<rect x="42" y="126" width="12" height="16" rx="5" fill="#8a98b4"/><rect x="66" y="126" width="12" height="16" rx="5" fill="#8a98b4"/>'+
   '<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".6"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".15"/></linearGradient></defs></svg>').replace(/fill="#38bdf8"/g,'fill="'+eye+'"')}
 document.getElementById('botart').innerHTML=robot(120,true);
+window.RDrobot=robot;
 document.getElementById('dockbot').innerHTML=robot(40,false);
 var msgEl=document.getElementById('botmsg'),qsEl=document.getElementById('botqs'),typing=null;
 function say(text){clearInterval(typing);var i=0;if(reduce){msgEl.textContent=text;return}msgEl.textContent='';var c=document.createElement('span');c.className='cur';
@@ -654,6 +662,22 @@ var FLOWS=[
   out:{run:"ci-demo-482",tests:{passed:11,failed:1,total:12},failed:[{test:"checkout › applies coupon code",expected:"Total $90.00",actual:"Total $100.00",video:"artifacts/coupon.webm"}],release:"blocked until fixed",duration_ms:71000},
   code:"// Playwright: the test that caught the bug\nimport { test, expect } from '@playwright/test';\n\ntest('checkout applies coupon code', async ({ page }) => {\n  await page.goto('/checkout');\n  await page.getByLabel('Coupon').fill('SAVE10');\n  await page.getByRole('button', { name: 'Apply' }).click();\n\n  await expect(page.getByTestId('total'))\n    .toHaveText('$90.00');\n});"}
 ];
+/* DEMO-bot: plain-English guide for each workflow */
+var GUIDE={
+ lead:{intro:"This workflow catches every new lead and gets it to your sales team in seconds. Press ▶ Run workflow and I'll explain each step.",
+  steps:["A customer fills in your Facebook lead form.","The form sends their details to the workflow instantly.","I tidy the phone and email and check they're not already in your CRM.","AI reads their message and scores how ready they are to buy. This is the slowest step, around 2 seconds.","The lead is saved in GoHighLevel, in the right pipeline stage.","A copy goes to Airtable for your reports.","Your sales team gets a Slack ping to call them now."],
+  done:"Done in {t}. Form to CRM to sales alert, with no one copying data by hand. Open the Output tab to see the data, or Code to see how it's built."},
+ content:{intro:"This one turns one short brief into ready-to-post videos for every platform. Press ▶ Run workflow to watch it.",
+  steps:["You fill in one short brief: the product and who it's for.","AI writes 3 hooks and a 30-second script.","An AI image model creates the product scenes.","An AI video model turns the scenes into short clips. This step takes the longest, a few minutes.","FFmpeg resizes every clip for TikTok, Instagram and YouTube.","Everything lands in a review folder and you get a message."],
+  done:"Done in {t}. 12 ready-to-post files from one brief. You only review and approve."},
+ qa:{intro:"This shows how I test changes before they reach your customers. Press ▶ Run workflow.",
+  steps:["A developer pushes a code change.","The project is installed and built automatically on GitHub.","12 tests click through the site like a real customer would. One fails: the coupon doesn't apply!","A bug report with a screen recording is created automatically.","The team gets a Slack alert and the release is blocked until it's fixed."],
+  done:"Done in {t}. That failed test just stopped a broken checkout from going live. This is why everything I ship is tested first."}
+};
+var gtext=document.getElementById('gtext'),gtimer=null;
+function guide(html){if(!gtext)return;clearInterval(gtimer);var plain=html.replace(/<[^>]+>/g,'');if(matchMedia('(prefers-reduced-motion: reduce)').matches){gtext.innerHTML=html;return}
+  var start=Date.now();gtimer=setInterval(function(){var i=Math.floor((Date.now()-start)/6);gtext.textContent=plain.slice(0,i);if(i>=plain.length){clearInterval(gtimer);gtext.innerHTML=html}},30)}
+var gb=document.getElementById('gbot');if(gb&&window.RDrobot)gb.innerHTML=window.RDrobot(52,true,'#34d399','#34d399');
 var tabs=document.getElementById('dtabs'),nodesEl=document.getElementById('dnodes'),title=document.getElementById('dtitle'),pane=document.getElementById('dpane'),runBtn=document.getElementById('drun'),stabs=document.getElementById('stabs');
 if(!tabs)return;
 var cur=FLOWS[0],view="log",logHTML="",running=false,timer=null;
@@ -666,7 +690,7 @@ function outWithTotal(){var o=JSON.parse(JSON.stringify(cur.out));o.duration_ms=
 function show(){pane.innerHTML=view==="log"?(logHTML||'<span class="t">Press ▶ Run workflow to start.</span>'):view==="out"?(logHTML.indexOf('Finished in')>-1?json(outWithTotal()):'<span class="t">Run the workflow to see the output.</span>'):code(cur.code)}
 function draw(){title.innerHTML=esc(cur.title)+'<small>'+esc(cur.sub)+'</small>';
   nodesEl.innerHTML=cur.nodes.map(function(n,i){return '<div class="node" data-i="'+i+'"><div class="ic">'+n[0]+'</div><div><b>'+esc(n[1])+'</b><span>'+esc(n[2])+'</span></div><div class="st">idle</div></div>'}).join('');
-  logHTML="";show()}
+  logHTML="";show();guide(GUIDE[cur.id].intro)}
 tabs.innerHTML=FLOWS.map(function(f,i){return '<button type="button" role="tab" data-i="'+i+'" aria-selected="'+(i===0)+'">'+f.tab+'</button>'}).join('');
 tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||running)return;tabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});cur=FLOWS[+b.dataset.i];draw()});
 stabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;stabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});view=b.dataset.p;show()});
@@ -679,8 +703,9 @@ runBtn.addEventListener('click',function(){if(running)return;running=true;runBtn
   cur.nodes.forEach(function(n){var base=n[3]||0;dur.push(base?base*(0.85+Math.random()*0.3):0)});
   (function step(){
     if(i>0){var prev=els[i-1],failed=cur.fail===i-1,d=dur[i-1];prev.className='node '+(failed?'fail':'done');prev.querySelector('.st').textContent=failed?'✗ 1 failed · '+fmt(d):(d?'✓ '+fmt(d):'✓ trigger')}
-    if(i>=els.length){lastTotal=t;logHTML+='<span class="t">'+stamp(t)+'</span> '+(cur.fail!=null?'<span class="warn">■ Finished in '+fmt(t)+' · issue caught before release</span>':'<span class="ok">■ Finished in '+fmt(t)+' · all steps passed</span>')+'\n';show();running=false;runBtn.disabled=false;runBtn.textContent='↻ Run again';return}
+    if(i>=els.length){lastTotal=t;guide(GUIDE[cur.id].done.replace('{t}',fmt(t)));logHTML+='<span class="t">'+stamp(t)+'</span> '+(cur.fail!=null?'<span class="warn">■ Finished in '+fmt(t)+' · issue caught before release</span>':'<span class="ok">■ Finished in '+fmt(t)+' · all steps passed</span>')+'\n';show();running=false;runBtn.disabled=false;runBtn.textContent='↻ Run again';return}
     var el=els[i];el.className='node active';el.querySelector('.st').textContent='running…';
+    guide('<span class="step">STEP '+(i+1)+'/'+els.length+'</span>'+esc(GUIDE[cur.id].steps[i]||''));
     t+=dur[i];var L=cur.log[i]||[""];
     logHTML+='<span class="t">'+stamp(t)+'</span> '+(L[1]?'<span class="err">'+esc(L[0])+'</span>':esc(L[0]))+'\n';show();pane.scrollTop=pane.scrollHeight;
     i++;timer=setTimeout(step,matchMedia('(prefers-reduced-motion: reduce)').matches?150:750)})();
