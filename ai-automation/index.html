@@ -638,17 +638,17 @@ document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new D
 (function(){
 var FLOWS=[
  {id:"lead",tab:"⚡ AI lead pipeline",title:"New lead → CRM in seconds",sub:"n8n · Claude API · GoHighLevel · Airtable",
-  nodes:[["📣","Facebook Lead Ad","trigger · new lead"],["🔗","Webhook","POST /lead-intake"],["🧹","Clean & dedupe","n8n Code node"],["🧠","AI qualify","Claude API · score + tags"],["📇","GoHighLevel","create contact · pipeline stage"],["🗂️","Airtable","sync row"],["🔔","Notify sales","Slack + email"]],
+  nodes:[["📣","Facebook Lead Ad","trigger · new lead",0],["🔗","Webhook","POST /lead-intake",9],["🧹","Clean & dedupe","n8n Code node",14],["🧠","AI qualify","Claude API · score + tags",1850],["📇","GoHighLevel","create contact · pipeline stage",420],["🗂️","Airtable","sync row",310],["🔔","Notify sales","Slack + email",230]],
   log:[["Webhook received payload (412 bytes)"],["Normalized phone +1 (555) 010-2233, email lowercased"],["Duplicate check: no existing contact"],["Claude: intent=high, budget=$3k–5k, tags=[roof-repair, urgent]"],["GHL: contact created, moved to stage \"Hot lead\""],["Airtable: row added to Leads table"],["Slack #sales: \"🔥 Hot lead: Jane D. (roof repair)\""]],
   out:{lead:{name:"Jane Demo",email:"jane@example.com",phone:"+15550102233",source:"fb_lead_ad"},ai:{intent:"high",budget:"$3k-5k",tags:["roof-repair","urgent"],summary:"Needs roof repair after storm, wants quote this week."},ghl:{contact_id:"demo_7Hk2",pipeline:"Sales",stage:"Hot lead"},airtable:{record:"recDemo91"},duration_ms:1840},
   code:"// n8n Code node: clean the lead before AI and CRM steps\nconst lead = $json.body;\n\nconst clean = {\n  name: lead.full_name?.trim(),\n  email: lead.email?.toLowerCase().trim(),\n  phone: lead.phone?.replace(/[^+\\d]/g, ''),\n  source: 'fb_lead_ad',\n};\n\n// Stop bad data early instead of failing in the CRM\nif (!clean.email && !clean.phone) {\n  throw new Error('Lead has no email or phone');\n}\n\nreturn [{ json: clean }];"},
  {id:"content",tab:"🎬 AI content pipeline",title:"One brief → ready-to-post assets",sub:"n8n · Claude · image + video models · FFmpeg",
-  nodes:[["📝","Brief form","product + audience"],["✍️","Claude","3 hooks + script"],["🖼️","Image model","product scenes"],["🎞️","Video model","5s clips"],["✂️","FFmpeg","9:16 · 1:1 · 16:9"],["📁","Review folder","Drive + Slack"]],
+  nodes:[["📝","Brief form","product + audience",0],["✍️","Claude","3 hooks + script",4200],["🖼️","Image model","4 product scenes",18500],["🎞️","Video model","4 × 5s clips",142000],["✂️","FFmpeg","9:16 · 1:1 · 16:9",21000],["📁","Review folder","Drive + Slack",1600]],
   log:[["Brief received: \"Cold brew coffee · busy parents\""],["Claude: 3 hooks + 30s script generated"],["Image model: 4 scenes rendered"],["Video model: 4 clips (5s each)"],["FFmpeg: 12 files exported (3 sizes × 4)"],["Uploaded to Drive /Review, Slack notified"]],
   out:{brief:"Cold brew coffee for busy parents",hooks:["Your 6am self will thank you.","Coffee that's ready before the kids are.","Stop reheating cold coffee. Start drinking it."],assets:{images:4,clips:4,exports:["9x16","1x1","16x9"]},folder:"Drive/Review/cold-brew-demo",duration_ms:94200},
   code:"// Prompt template used in the Claude step\nconst prompt = `\nYou write short-form video ads.\nProduct: ${brief.product}\nAudience: ${brief.audience}\n\nReturn JSON only:\n{\n  \"hooks\": [3 hooks, max 8 words each],\n  \"script\": \"30-second script, 4 scenes\",\n  \"scenes\": [{\"prompt\": \"image prompt\", \"seconds\": 5}]\n}`;\n\n// Validate before spending money on image/video models\nconst out = JSON.parse(response);\nif (out.hooks?.length !== 3) throw new Error('Bad AI output');"},
  {id:"qa",tab:"🧪 QA test run",title:"Every change tested before it ships",sub:"GitHub Actions · Playwright · bug report",
-  nodes:[["🔀","Git push","main branch"],["⚙️","CI pipeline","GitHub Actions"],["🎭","Playwright","12 end-to-end tests"],["🐞","Bug report","video + steps"],["🔔","Notify team","Slack"]],
+  nodes:[["🔀","Git push","main branch",0],["⚙️","CI pipeline","GitHub Actions · install + build",38400],["🎭","Playwright","12 end-to-end tests",46800],["🐞","Bug report","video + steps",2100],["🔔","Notify team","Slack",260]],
   log:[["Push detected: \"fix: checkout form\""],["CI: install + build (38s)"],["Playwright: 11 passed, 1 failed (checkout › coupon code)",1],["Bug report created with video, steps and expected vs actual"],["Slack #dev: \"1 test failed, release blocked\""]],
   fail:2,
   out:{run:"ci-demo-482",tests:{passed:11,failed:1,total:12},failed:[{test:"checkout › applies coupon code",expected:"Total $90.00",actual:"Total $100.00",video:"artifacts/coupon.webm"}],release:"blocked until fixed",duration_ms:71000},
@@ -660,7 +660,10 @@ var cur=FLOWS[0],view="log",logHTML="",running=false,timer=null;
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function json(o){return esc(JSON.stringify(o,null,2)).replace(/(&quot;|")([^"\n]+)\1:/g,'<span class="k">"$2"</span>:').replace(/: "([^"\n]*)"/g,': <span class="s">"$1"</span>')}
 function code(s){return esc(s).split('\n').map(function(l){return /^\s*\/\//.test(l)?'<span class="c">'+l+'</span>':l}).join('\n')}
-function show(){pane.innerHTML=view==="log"?(logHTML||'<span class="t">Press ▶ Run workflow to start.</span>'):view==="out"?(logHTML.indexOf('finished')>-1?json(cur.out):'<span class="t">Run the workflow to see the output.</span>'):code(cur.code)}
+var lastTotal=0;
+function fmt(ms){return ms<1000?Math.round(ms)+'ms':ms<60000?(ms/1000).toFixed(ms<10000?2:1)+'s':Math.floor(ms/60000)+'m '+Math.round(ms%60000/1000)+'s'}
+function outWithTotal(){var o=JSON.parse(JSON.stringify(cur.out));o.duration_ms=Math.round(lastTotal);return o}
+function show(){pane.innerHTML=view==="log"?(logHTML||'<span class="t">Press ▶ Run workflow to start.</span>'):view==="out"?(logHTML.indexOf('Finished in')>-1?json(outWithTotal()):'<span class="t">Run the workflow to see the output.</span>'):code(cur.code)}
 function draw(){title.innerHTML=esc(cur.title)+'<small>'+esc(cur.sub)+'</small>';
   nodesEl.innerHTML=cur.nodes.map(function(n,i){return '<div class="node" data-i="'+i+'"><div class="ic">'+n[0]+'</div><div><b>'+esc(n[1])+'</b><span>'+esc(n[2])+'</span></div><div class="st">idle</div></div>'}).join('');
   logHTML="";show()}
@@ -671,12 +674,14 @@ function stamp(ms){var d=new Date(Date.UTC(2025,0,1,9,0,0)+ms);return d.toISOStr
 runBtn.addEventListener('click',function(){if(running)return;running=true;runBtn.disabled=true;runBtn.textContent='● Running…';
   var els=nodesEl.querySelectorAll('.node');els.forEach(function(n){n.className='node';n.querySelector('.st').textContent='idle'});
   logHTML='<span class="t">'+stamp(0)+'</span> <span class="k">▶ Workflow started</span>\n';view="log";stabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.p==="log")});show();
-  var i=0,t=0;
+  var i=0,t=0,dur=[];
+  /* realistic time per step: its typical duration ±15%, different on every run */
+  cur.nodes.forEach(function(n){var base=n[3]||0;dur.push(base?base*(0.85+Math.random()*0.3):0)});
   (function step(){
-    if(i>0){var prev=els[i-1],failed=cur.fail===i-1;prev.className='node '+(failed?'fail':'done');prev.querySelector('.st').textContent=failed?'✗ 1 failed':'✓ '+(120+((i*137)%600))+'ms'}
-    if(i>=els.length){logHTML+='<span class="t">'+stamp(t+40)+'</span> '+(cur.fail!=null?'<span class="warn">■ Workflow finished · issue caught before release</span>':'<span class="ok">■ Workflow finished · all steps passed</span>')+'\n';show();running=false;runBtn.disabled=false;runBtn.textContent='↻ Run again';return}
-    var el=els[i];el.className='node active';el.querySelector('.st').textContent='running…';el.scrollIntoView&&false;
-    t+=180+((i*251)%700);var L=cur.log[i]||[""];
+    if(i>0){var prev=els[i-1],failed=cur.fail===i-1,d=dur[i-1];prev.className='node '+(failed?'fail':'done');prev.querySelector('.st').textContent=failed?'✗ 1 failed · '+fmt(d):(d?'✓ '+fmt(d):'✓ trigger')}
+    if(i>=els.length){lastTotal=t;logHTML+='<span class="t">'+stamp(t)+'</span> '+(cur.fail!=null?'<span class="warn">■ Finished in '+fmt(t)+' · issue caught before release</span>':'<span class="ok">■ Finished in '+fmt(t)+' · all steps passed</span>')+'\n';show();running=false;runBtn.disabled=false;runBtn.textContent='↻ Run again';return}
+    var el=els[i];el.className='node active';el.querySelector('.st').textContent='running…';
+    t+=dur[i];var L=cur.log[i]||[""];
     logHTML+='<span class="t">'+stamp(t)+'</span> '+(L[1]?'<span class="err">'+esc(L[0])+'</span>':esc(L[0]))+'\n';show();pane.scrollTop=pane.scrollHeight;
     i++;timer=setTimeout(step,matchMedia('(prefers-reduced-motion: reduce)').matches?150:750)})();
 });
