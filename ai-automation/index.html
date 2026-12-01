@@ -13,27 +13,30 @@
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 /* Control-room look: deep navy, cyan signal, orange for actions. Display: Space Grotesk; body: Inter; data: JetBrains Mono */
 :root{
   --bg:#070b14;--bg2:#0b1120;--panel:#0f1729;--panel2:#131d33;--line:#1e2a44;--ink:#e8eef9;--muted:#8a98b4;
   --cyan:#38bdf8;--green:#34d399;--orange:#f28c28;--violet:#8b7cf6;--pink:#f472b6;
-  --f-display:"Space Grotesk",system-ui,sans-serif;--f-body:"Inter",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --f-display:"Geist",system-ui,sans-serif;--f-body:"Geist",system-ui,sans-serif;--f-mono:"Geist Mono",ui-monospace,monospace;--f-serif:"Instrument Serif",Georgia,serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:clip}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@media (max-width:600px){body{font-size:16px}}
 img,video{max-width:100%;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
-.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
-h1,h2,h3{font-family:var(--f-display);letter-spacing:-.025em;text-wrap:balance}
-h2{font-size:clamp(32px,4.8vw,56px);line-height:1.02;margin:14px 0}
-.intro{color:var(--muted);max-width:60ch;font-size:17px}
+.mono{font-family:var(--f-mono);font-size:12.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,52px);line-height:1.06;margin:14px 0 16px}
+h2 em,h1 em{font-family:var(--f-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+h3{letter-spacing:-.02em}
+.intro{color:#a9b6cf;max-width:58ch;font-size:clamp(16px,1.6vw,18px);line-height:1.7}
 section{padding:110px 0;position:relative}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--f-body);transition:transform .2s,box-shadow .25s,border-color .2s,background .2s}
 .btn.pri{background:var(--orange);color:#160b02;box-shadow:0 0 0 1px #f28c2855,0 10px 30px #f28c2840}
@@ -60,11 +63,12 @@ nav.top ul a{text-decoration:none}nav.top ul a:hover{color:var(--ink)}
 #gl{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 22% 55%,#070b14 10%,transparent 70%),linear-gradient(transparent 70%,var(--bg));z-index:1;pointer-events:none}
 .hero .wrap{position:relative;z-index:2}
-.hero h1{font-size:clamp(44px,7.4vw,96px);line-height:.96;max-width:12ch;margin:18px 0 22px}
+.hero h1{font-size:clamp(40px,6.6vw,88px);line-height:1;max-width:13ch;margin:18px 0 22px;letter-spacing:-.04em}
+.hero h1 em{font-size:1.08em;letter-spacing:-.015em;padding-right:.05em}
 .hero h1 .w{display:inline-block;will-change:transform}
 .hero h1 em{font-style:normal;color:var(--cyan)}
 .hero h1 em,.hero h1 em .w{background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero .lead{font-size:clamp(17px,1.9vw,20px);color:#b5c2da;max-width:52ch}
+.hero .lead{font-size:clamp(16.5px,1.7vw,19px);line-height:1.7;color:#c3cee3;max-width:50ch}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
 .badges span{font-family:var(--f-mono);font-size:12px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#0b1120cc;color:#b5c2da}
@@ -183,6 +187,13 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 .qs button:hover{border-color:var(--cyan);color:var(--ink)}
 .qs a{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--orange);color:#160b02;text-decoration:none;font-weight:600}
 
+/* a small AI helper in every section */
+.secbot{display:flex;align-items:flex-end;gap:12px;margin:4px 0 10px}
+.secbot .art{flex:none;width:58px;animation:float 3.6s ease-in-out infinite}
+.secbot .art svg{width:58px;height:auto}
+.secbot .say{position:relative;font-family:var(--f-mono);font-size:12px;line-height:1.45;color:#c6d2e8;background:#0f1729;border:1px solid var(--line);border-radius:12px 12px 12px 4px;padding:8px 12px;max-width:34ch;min-height:34px}
+.secbot .say b{color:var(--bc,var(--cyan));font-weight:500}
+
 /* floating dock + back to top */
 .dock .mini{width:40px;height:40px;flex:none}
 .dock.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
@@ -199,6 +210,46 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 .cursor{position:fixed;left:0;top:0;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,#38bdf814,transparent 65%);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
 @media (pointer:fine){.cursor{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* readability: nothing under 12px, comfortable tap targets */
+.case .tag,.chat .who,.layer .num,.pack .out,.chips span,.flow{font-size:12px}
+.case p,.layer p,.layer li,.pack p,.pack li,.tstep p,.xrow p{font-size:15.5px;line-height:1.6}
+.qs button,.qs a{min-height:40px;display:inline-flex;align-items:center;padding:8px 13px;font-size:13px}
+.copy{min-height:34px;padding:6px 12px}
+.btn.sm{min-height:40px}
+.dock .x{min-width:36px;min-height:36px;font-size:22px}
+footer a,.row a{display:inline-block;padding:8px 2px}
+
+/* mobile layout */
+@media (max-width:700px){
+  section{padding:76px 0}
+  .stack-head{padding-block:76px 20px}
+  .hero{min-height:auto;padding:104px 0 40px;display:block}
+  .hero h1{font-size:clamp(38px,11vw,48px);margin:14px 0 16px}
+  .hero .lead{font-size:16.5px}
+  .cta{gap:10px;margin-top:24px}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .badges{margin-top:24px}
+  .scrollhint{display:none}
+  #gl{opacity:.45}
+  .bot{margin:28px max(20px,env(safe-area-inset-left)) 0;display:flex;align-items:flex-end;gap:12px;width:auto}
+  .bot #botart{order:-1;flex:none}
+  .bot svg{width:72px}
+  .chat{max-width:none;flex:1;padding:12px}
+  .chat .msg{font-size:14.5px;min-height:0}
+  .qs button:nth-child(n+4){display:none}
+  .metric{padding:20px 16px}
+  .metric b{font-size:30px}
+  .layer{padding:24px}
+  .glyph{font-size:84px}
+  .case{padding:20px}
+  .contact{border-radius:20px}
+  .secbot .art,.secbot .art svg{width:46px}
+  .secbot .say{font-size:12px}
+  .dock{padding:8px 8px 8px 10px;gap:10px}
+  .dock .mini{width:34px;height:34px}
+  .totop{bottom:max(88px,calc(env(safe-area-inset-bottom) + 88px))}
+}
 </style>
 </head>
 <body>
@@ -216,7 +267,7 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="mono reveal">AI developer · Automation engineer</div>
     <h1 id="headline">AI agents that take the manual work. <em>Tested before they ship.</em></h1>
-    <p class="lead reveal">I build AI agents, LLM integrations and multi-app automations in Python, JavaScript, n8n, Make and Zapier. As a former QA automation engineer, everything I ship is tested, monitored for failures and documented for your team.</p>
+    <p class="lead reveal">AI agents, LLM features and automations that free your team from repetitive work. Ex-QA engineer, so it's tested, monitored and documented before handover.</p>
     <div class="cta reveal"><a class="btn pri" href="#contact">Send me your brief →</a><a class="btn ghost" href="#systems">See the AI systems</a></div>
     <div class="badges reveal"><span><i></i>Available now</span><span>US / UK hours</span><span>Async · Loom updates</span><span>Paid via Wise</span></div>
   </div>
@@ -243,18 +294,18 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 
 <section id="systems"><div class="wrap">
   <div class="mono reveal">AI systems I've built</div>
-  <h2 class="reveal">Real systems, running today</h2>
-  <p class="intro reveal">Three AI systems I designed, built and tested end to end.</p>
+  <h2 class="reveal">Real systems, <em>running today</em></h2>
+  <p class="intro reveal">Built, tested and in daily use. The same kind of system can run part of your business.</p>
   <div class="cases">
-    <article class="case wide reveal" style="--c:var(--orange)"><span class="tag">01 · Multi-agent AI office</span><h3>A team of AI agents that runs my freelance business</h3><p>Built with Claude Code: a job hunter, content creator, resume builder and web builder that share one memory layer and hand work to each other, with a dashboard for tracking jobs.</p>
+    <article class="case wide reveal" style="--c:var(--orange)"><span class="tag">01 · Multi-agent AI office</span><h3>A team of AI agents that runs my freelance business</h3><p>Four agents share one memory and hand work to each other: research, writing, resumes and websites. <b style="color:var(--ink)">For you:</b> hours of repeat work done by agents, checked by a human.</p>
       <div class="flow"><span>Brief</span><i>→</i><span>Boss agent</span><i>→</i><span>Specialist agents</span><i>→</i><span>Shared memory</span><i>→</i><span>Dashboard</span></div>
       <div class="chips"><span>Claude Code</span><span>multi-agent orchestration</span><span>shared memory</span><span>prompt engineering</span><span>dashboard</span></div></article>
-    <article class="case reveal" style="--c:var(--cyan)"><span class="tag">02 · AI lead pipeline</span><h3>No lead dropped between apps</h3><p>Leads from forms and ads flow through webhooks into n8n, get processed with AI model steps, are routed into GoHighLevel pipelines and synced to Airtable.</p>
+    <article class="case reveal" style="--c:var(--cyan)"><span class="tag">02 · AI lead pipeline</span><h3>No lead dropped between apps</h3><p>Forms and ads → n8n → AI sorting → GoHighLevel → Airtable. <b style="color:var(--ink)">For you:</b> every lead lands in your CRM and gets followed up.</p>
       <div class="chips"><span>n8n</span><span>webhooks</span><span>REST APIs</span><span>JSON</span><span>OpenAI / Claude APIs</span><span>GoHighLevel</span><span>Airtable</span></div></article>
-    <article class="case wide reveal" style="--c:var(--violet)"><span class="tag">03 · AI content production</span><h3>From brief to AI assets, automatically</h3><p>n8n workflows that take a brief, generate video and image assets with AI models, and process them for review, replacing slow manual asset creation for content teams.</p>
+    <article class="case wide reveal" style="--c:var(--violet)"><span class="tag">03 · AI content production</span><h3>From brief to AI assets, automatically</h3><p>One brief in, AI images and videos out, ready for review. <b style="color:var(--ink)">For you:</b> more content variations without more hours.</p>
       <div class="flow"><span>Brief</span><i>→</i><span>n8n</span><i>→</i><span>AI image / video models</span><i>→</i><span>Processing</span><i>→</i><span>Review</span></div>
       <div class="chips"><span>n8n</span><span>AI image &amp; video models</span><span>automated content pipeline</span></div></article>
-    <article class="case reveal" style="--c:var(--green)"><span class="tag">How I ship</span><h3>Tested, monitored, documented</h3><p>Every system gets test runs with real-looking data, failure alerts, and a written handover plus a Loom walkthrough.</p>
+    <article class="case reveal" style="--c:var(--green)"><span class="tag">How I ship</span><h3>Tested, monitored, documented</h3><p>Test runs, failure alerts and a Loom handover. <b style="color:var(--ink)">For you:</b> it keeps working after I hand it over.</p>
       <div class="links"><a class="btn ghost sm" href="https://www.loom.com/share/91a718c3711f41ccbae9c949c18e4f8a" target="_blank" rel="noopener">Loom walkthrough ↗</a><a class="btn ghost sm" href="https://github.com/decenaryan19" target="_blank" rel="noopener">GitHub ↗</a></div></article>
   </div>
 </div></section>
@@ -262,8 +313,8 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 <section class="stack-sec" id="stack">
   <div class="wrap stack-head">
     <div class="mono reveal">Technical skills</div>
-    <h2 class="reveal">Five layers. One engineer who tests all of them.</h2>
-    <p class="intro reveal">I take a project from idea to deployment on my own: the AI, the integrations, the code, the deploy and the tests.</p>
+    <h2 class="reveal">Five layers. <em>One engineer</em> who tests all of them.</h2>
+    <p class="intro reveal">Idea to deployment, handled by one person. You manage one contact instead of three freelancers.</p>
   </div>
   <div class="stack-track" id="track">
     <article class="layer" style="--c:var(--orange)"><div class="glyph">AI</div><div class="num">01 / AI &amp; LLMS</div><h3>AI agents &amp; LLMs</h3><p>Agents and LLM features that do real work, not demos.</p>
@@ -286,8 +337,8 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 
 <section id="proof"><div class="wrap">
   <div class="mono reveal">More proof</div>
-  <h2 class="reveal">Reliability you can check</h2>
-  <p class="intro reveal">Results from my QA, CRM and web work. Client details stay private.</p>
+  <h2 class="reveal">Reliability <em>you can check</em></h2>
+  <p class="intro reveal">Numbers from my QA, CRM and web work.</p>
   <div class="cases">
     <article class="case reveal" style="--c:var(--green)"><span class="tag">QA · Globe Telecom</span><div class="big">−80%</div><h3>Regression runtime</h3><p>Automated web and mobile regression with Java, Selenium and Robot Framework.</p></article>
     <article class="case reveal" style="--c:var(--green)"><span class="tag">QA · Sun Life Financial</span><h3>Fintech test suites</h3><p>End-to-end suites in Playwright and Cypress, plus load testing with LoadRunner and VuGen.</p></article>
@@ -302,8 +353,8 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
   <div class="async">
     <div>
       <div class="mono reveal">How I work</div>
-      <h2 class="reveal">Async by default. Results you can check.</h2>
-      <p class="intro reveal">You send the brief, I send a fixed quote, then you get finished, tested work with a Loom showing exactly what changed.</p>
+      <h2 class="reveal">Async by default. <em>Results you can see.</em></h2>
+      <p class="intro reveal">No status meetings. You get a fixed quote, then tested work and a Loom of what changed.</p>
       <div class="nocall reveal" style="margin-top:30px">
         <h3>What you get instead of meetings</h3>
         <ul><li>A written plan and fixed price before I start</li><li>Loom video updates you watch when it suits you</li><li>Tested work with a short test report</li><li>Handover docs so your team can run it</li><li>A quick call only when you want one</li></ul>
@@ -320,8 +371,8 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 
 <section id="packages"><div class="wrap">
   <div class="mono reveal">Packages</div>
-  <h2 class="reveal">Pick a deliverable</h2>
-  <p class="intro reveal">Every package is fixed-price after a quick brief. Not sure which one? Send the problem and I'll suggest one.</p>
+  <h2 class="reveal">Pick a <em>deliverable</em></h2>
+  <p class="intro reveal">Fixed price after a short brief. Not sure which? Send the problem and I'll suggest one.</p>
   <div class="pk">
     <article class="pack reveal"><div class="ico">🤖</div><h3>AI agent build</h3><p>An AI assistant or agent team for a real task.</p><ul><li>Research, drafting or triage agents</li><li>Connected to your tools</li><li>Guardrails and human review</li></ul><div class="out">OUTPUT: agent + guide</div></article>
     <article class="pack reveal"><div class="ico">⚙️</div><h3>Automation setup</h3><p>n8n, Make, Zapier or GHL workflows.</p><ul><li>Lead capture to follow-up</li><li>App integrations and webhooks</li><li>Tested with sample data</li></ul><div class="out">OUTPUT: workflow + docs</div></article>
@@ -332,7 +383,7 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 
 <section id="experience"><div class="wrap">
   <div class="mono reveal">Experience</div>
-  <h2 class="reveal">Where the skills come from</h2>
+  <h2 class="reveal">Where the <em>skills</em> come from</h2>
   <div class="xp">
     <div class="xrow reveal"><span class="when">2025 – 2026</span><h3>AI &amp; Automation Engineer<small>Freelance · International clients</small></h3><p>Multi-app automations and CRM infrastructure with n8n, Make, Zapier and GoHighLevel; wrote and debugged webhook and REST payloads into databases, AI models and Airtable; sub-account governance, RBAC and security audits.</p></div>
     <div class="xrow reveal"><span class="when">2024 – 2026</span><h3>AI Content Workflows<small>Freelance · International clients</small></h3><p>n8n workflows that generate and process AI video and image assets for content production.</p></div>
@@ -346,8 +397,8 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 <section><div class="wrap">
   <div class="contact reveal" id="contact">
     <div class="mono">Contact</div>
-    <h2>Send the brief. Get a fixed quote.</h2>
-    <p class="intro">Tell me what you need built, fixed, tested or automated. I'll reply in writing with the scope, price and delivery date.</p>
+    <h2>Send the brief. <em>Get a fixed quote.</em></h2>
+    <p class="intro">Tell me what to build, fix, test or automate. You'll get the scope, price and date in writing.</p>
     <div class="row">Email <code>ryan.barbacena.decena@gmail.com</code><button class="copy" type="button" data-copy="ryan.barbacena.decena@gmail.com">Copy</button></div>
     <div class="row">GitHub <a href="https://github.com/decenaryan19" target="_blank" rel="noopener">decenaryan19</a></div>
     <div class="cta" style="margin-top:6px"><a class="btn pri" href="mailto:ryan.barbacena.decena@gmail.com?subject=Project%20brief&body=What%20I%20need%3A%0ATools%20we%20use%3A%0ADeadline%3A">Email my brief →</a><a class="btn ghost" href="https://calendar.app.google/1Cnuz5FxcMZ5GF5u5" target="_blank" rel="noopener">Prefer a quick call? Book one</a></div>
@@ -433,8 +484,10 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   var mm=gsap.matchMedia();
   mm.add('(min-width: 881px)',function(){var tr=document.getElementById('track');
     var dist=function(){return tr.scrollWidth-innerWidth};
-    gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'#stack',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:1,invalidateOnRefresh:true}});
-    gsap.utils.toArray('.layer').forEach(function(l,i){gsap.from(l,{rotateY:-25,opacity:.3,transformPerspective:900,duration:1,scrollTrigger:{trigger:'#stack',start:'top+='+(i*120)+' top',end:'+=300',scrub:true}})});
+    var horiz=gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'#stack',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:1,invalidateOnRefresh:true}});
+    /* each card swings in from 3D as it slides into view, and always ends fully visible */
+    gsap.utils.toArray('.layer').forEach(function(l,i){if(i===0)return;
+      gsap.fromTo(l,{rotateY:-22,opacity:.35,transformPerspective:900},{rotateY:0,opacity:1,ease:'none',scrollTrigger:{trigger:l,containerAnimation:horiz,start:'left 100%',end:'left 60%',scrub:true}})});
   });
   mm.add('(max-width: 880px)',function(){gsap.utils.toArray('.layer').forEach(function(l){gsap.from(l,{y:60,opacity:0,duration:.9,scrollTrigger:{trigger:l,start:'top 88%'}})})});
   /* scroll progress */
@@ -442,8 +495,8 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
 }else{document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=(el.dataset.prefix||'')+el.dataset.count})}
 
 /* ---------- RD-bot: a robot assistant in the hero (scripted answers) ---------- */
-function robot(w,wave){return '<svg viewBox="0 0 120 150" width="'+w+'" aria-hidden="true" class="rbt">'+
-  '<line x1="60" y1="8" x2="60" y2="24" stroke="#8a98b4" stroke-width="3"/><circle cx="60" cy="8" r="6" fill="#f28c28"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>'+
+function robot(w,wave,eye,light){eye=eye||'#38bdf8';light=light||'#f28c28';return ('<svg viewBox="0 0 120 150" width="'+w+'" aria-hidden="true" class="rbt">'+
+  '<line x1="60" y1="8" x2="60" y2="24" stroke="#8a98b4" stroke-width="3"/><circle cx="60" cy="8" r="6" fill="'+light+'"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>'+
   '<rect x="22" y="24" width="76" height="58" rx="18" fill="#dfe7f5"/><rect x="22" y="24" width="76" height="58" rx="18" fill="url(#rg)"/>'+
   '<rect x="31" y="36" width="58" height="32" rx="12" fill="#0b1120"/>'+
   '<g class="eyes"><circle cx="48" cy="52" r="6" fill="#38bdf8"/><circle cx="72" cy="52" r="6" fill="#38bdf8"/><circle class="pup" cx="48" cy="52" r="2.6" fill="#e8eef9"/><circle class="pup" cx="72" cy="52" r="2.6" fill="#e8eef9"/></g>'+
@@ -453,7 +506,7 @@ function robot(w,wave){return '<svg viewBox="0 0 120 150" width="'+w+'" aria-hid
   '<rect x="18" y="90" width="12" height="28" rx="6" fill="#b9c5da"/>'+
   (wave?'<g class="arm"><rect x="88" y="62" width="12" height="32" rx="6" fill="#b9c5da"/><circle cx="94" cy="60" r="8" fill="#cdd8ea"/></g>':'<rect x="90" y="90" width="12" height="28" rx="6" fill="#b9c5da"/>')+
   '<rect x="42" y="126" width="12" height="16" rx="5" fill="#8a98b4"/><rect x="66" y="126" width="12" height="16" rx="5" fill="#8a98b4"/>'+
-  '<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".6"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".15"/></linearGradient></defs></svg>'}
+  '<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".6"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".15"/></linearGradient></defs></svg>').replace(/fill="#38bdf8"/g,'fill="'+eye+'"')}
 document.getElementById('botart').innerHTML=robot(120,true);
 document.getElementById('dockbot').innerHTML=robot(40,false);
 var msgEl=document.getElementById('botmsg'),qsEl=document.getElementById('botqs'),typing=null;
@@ -471,6 +524,22 @@ function menu(skip){qsEl.innerHTML='';Object.keys(QA).forEach(function(k){if(k==
 function go(id){lenis?lenis.scrollTo(id,{offset:-70}):document.querySelector(id).scrollIntoView({behavior:'smooth'})}
 function answer(k){say(QA[k].a);menu(k);if(QA[k].go)setTimeout(function(){go(QA[k].go)},1200)}
 say("Hi! I'm RD-bot, Ryan's assistant 👋 Ask me anything about his work.");menu();
+/* one AI helper per section, each with its own colour and line; it types when the section scrolls in */
+var HELPERS=[
+  ["systems","#f28c28","SYS-bot","I'm one of these systems. Ryan built my whole team."],
+  ["stack","#8b7cf6","DEV-bot","I check all five layers. Ryan tests every one before handover."],
+  ["proof","#34d399","QA-bot","Ryan used to be QA. Ask him about the −80% regression win."],
+  ["async","#38bdf8","PM-bot","No meetings? I like that. Briefs, quotes and Looms only."],
+  ["packages","#f472b6","SALES-bot","Pick one. You'll get a fixed price, not an hourly guess."],
+  ["experience","#f0b429","LOG-bot","4+ years of logs: building, testing and automating."]
+];
+var helperIO=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,txt=el.dataset.line,name=el.dataset.name,say=el.querySelector('.say');helperIO.unobserve(el);
+  if(reduce){say.innerHTML='<b>'+name+':</b> '+txt;return}var i=0;var t=setInterval(function(){i+=2;say.innerHTML='<b>'+name+':</b> '+txt.slice(0,i);if(i>=txt.length)clearInterval(t)},26)})},{threshold:.6}):null;
+HELPERS.forEach(function(h){var sec=document.getElementById(h[0]);if(!sec)return;var label=sec.querySelector('.mono');if(!label)return;
+  var d=document.createElement('div');d.className='secbot';d.dataset.line=h[3];d.dataset.name=h[2];d.style.setProperty('--bc',h[1]);
+  d.innerHTML='<div class="art">'+robot(58,false,h[1],h[1])+'</div><div class="say"><b>'+h[2]+':</b> '+(helperIO?'':h[3])+'</div>';
+  label.parentNode.insertBefore(d,label);if(helperIO)helperIO.observe(d)});
+if(window.ScrollTrigger)ScrollTrigger.refresh();
 var botSvg=document.querySelector('#botart svg');botSvg.addEventListener('click',function(){say("Beep! Ryan builds bots like me. Want one for your business?")});
 if(fine&&!reduce)addEventListener('pointermove',function(e){document.querySelectorAll('.rbt').forEach(function(s){var r=s.getBoundingClientRect();if(!r.width)return;var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.35),d=Math.hypot(dx,dy)||1;
   s.querySelectorAll('.pup').forEach(function(p){p.setAttribute('transform','translate('+(dx/d*3).toFixed(2)+' '+(dy/d*3).toFixed(2)+')')})})},{passive:true});
