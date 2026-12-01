@@ -189,6 +189,39 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 .qs button:hover{border-color:var(--cyan);color:var(--ink)}
 .qs a{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--orange);color:#160b02;text-decoration:none;font-weight:600}
 
+/* "See it run": interactive workflow demos */
+.demo{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,var(--panel2),var(--bg2));overflow:hidden;margin-top:34px}
+.dtabs{display:flex;gap:6px;padding:12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.dtabs button{font:inherit;font-size:14px;font-weight:500;white-space:nowrap;padding:9px 14px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;min-height:40px}
+.dtabs button[aria-selected="true"]{background:#ffffff0d;border-color:var(--line);color:var(--ink)}
+.dbody{display:grid;grid-template-columns:1.35fr 1fr;min-height:420px}
+@media (max-width:900px){.dbody{grid-template-columns:1fr}}
+.canvas{position:relative;padding:22px;border-right:1px solid var(--line);background-image:radial-gradient(#ffffff12 1px,transparent 1px);background-size:18px 18px;min-width:0}
+@media (max-width:900px){.canvas{border-right:0;border-bottom:1px solid var(--line)}}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.dhead h3{font-size:18px}
+.dhead small{display:block;font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0}
+.run{font:inherit;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:0;background:var(--green);color:#03140d;cursor:pointer;min-height:42px}
+.run:disabled{opacity:.6;cursor:wait}
+.nodes{display:grid;gap:10px;position:relative}
+.node{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#0b1120;position:relative;transition:border-color .25s,box-shadow .25s,transform .25s}
+.node::after{content:"";position:absolute;left:32px;top:100%;width:2px;height:10px;background:var(--line)}
+.node:last-child::after{display:none}
+.node .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:#ffffff0a}
+.node b{display:block;font-size:14.5px;font-weight:600}
+.node span{display:block;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.node .st{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.node.active{border-color:var(--cyan);box-shadow:0 0 0 3px #38bdf826;transform:translateX(4px)}
+.node.done{border-color:#34d39977}.node.done .st{color:var(--green)}
+.node.fail{border-color:#f472b6aa}.node.fail .st{color:var(--pink)}
+.side{display:grid;grid-template-rows:auto 1fr;min-width:0}
+.stabs{display:flex;gap:4px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.stabs button{font:inherit;font-family:var(--f-mono);font-size:12px;padding:7px 11px;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer;min-height:36px}
+.stabs button[aria-selected="true"]{background:#ffffff0f;color:var(--ink)}
+.pane{margin:0;padding:16px;font-family:var(--f-mono);font-size:12.5px;line-height:1.65;color:#c6d2e8;overflow:auto;max-height:430px;white-space:pre-wrap;word-break:break-word}
+.pane .t{color:#5b6b8c}.pane .ok{color:var(--green)}.pane .warn{color:var(--orange)}.pane .err{color:var(--pink)}.pane .k{color:var(--cyan)}.pane .s{color:#fbbf77}.pane .c{color:#5b6b8c}
+.demo-note{font-size:13px;color:var(--muted);padding:12px 16px;border-top:1px solid var(--line)}
+
 /* a small AI helper in every section */
 .secbot{display:flex;align-items:flex-end;gap:12px;margin:4px 0 10px}
 .secbot .art{flex:none;width:58px;animation:float 3.6s ease-in-out infinite}
@@ -319,6 +352,30 @@ footer a,.row a{display:inline-block;padding:8px 2px}
       <div class="chips"><span>n8n</span><span>AI image &amp; video models</span><span>automated content pipeline</span></div></article>
     <article class="case reveal" style="--c:var(--green)"><span class="tag">How I ship</span><h3>Tested, monitored, documented</h3><p>Test runs, failure alerts and a Loom handover. <b style="color:var(--ink)">For you:</b> it keeps working after I hand it over.</p>
       <div class="links"><a class="btn ghost sm" href="https://www.loom.com/share/91a718c3711f41ccbae9c949c18e4f8a" target="_blank" rel="noopener">Loom walkthrough ↗</a><a class="btn ghost sm" href="https://github.com/decenaryan19" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+  </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <div class="mono reveal">See it run</div>
+  <h2 class="reveal">Press run. <em>Watch the work happen.</em></h2>
+  <p class="intro reveal">Interactive versions of the workflows I build. Run one and follow the data through every step, with the log and output a real run produces.</p>
+  <div class="demo reveal">
+    <div class="dtabs" role="tablist" id="dtabs"></div>
+    <div class="dbody">
+      <div class="canvas">
+        <div class="dhead"><h3 id="dtitle"></h3><button class="run" id="drun" type="button">▶ Run workflow</button></div>
+        <div class="nodes" id="dnodes"></div>
+      </div>
+      <div class="side">
+        <div class="stabs" role="tablist" id="stabs">
+          <button type="button" role="tab" data-p="log" aria-selected="true">Execution log</button>
+          <button type="button" role="tab" data-p="out" aria-selected="false">Output</button>
+          <button type="button" role="tab" data-p="code" aria-selected="false">Code</button>
+        </div>
+        <pre class="pane" id="dpane" aria-live="polite"></pre>
+      </div>
+    </div>
+    <div class="demo-note">Demo with sample data. The steps, logs and code follow the same structure as the systems I build for clients.</div>
   </div>
 </div></section>
 
@@ -560,7 +617,7 @@ var cur=document.getElementById('cursor');if(fine&&!reduce)addEventListener('poi
 var nav=document.getElementById('nav'),dock=document.getElementById('dock'),tt=document.getElementById('totop'),contact=document.getElementById('contact'),nearContact=false,dockHidden=false;
 new IntersectionObserver(function(es){nearContact=es[0].isIntersecting;ui()},{threshold:.15}).observe(contact);
 /* a new "connect" message pops up as each section comes into view */
-var POP={systems:["Like these AI systems?","I can build one for your business."],stack:["Need someone who codes and tests?","One engineer, five layers."],proof:["Want automations that don't break?","Tested before they ship."],async:["No meetings needed.","Send a brief, get a fixed quote."],packages:["Pick a package.","I'll reply with scope, price and date."],experience:["4+ years building and testing.","Let's talk about your project."]};
+var POP={systems:["Like these AI systems?","I can build one for your business."],demo:["Want this running for you?","I'll build it with your tools."],stack:["Need someone who codes and tests?","One engineer, five layers."],proof:["Want automations that don't break?","Tested before they ship."],async:["No meetings needed.","Send a brief, get a fixed quote."],packages:["Pick a package.","I'll reply with scope, price and date."],experience:["4+ years building and testing.","Let's talk about your project."]};
 var lastPop="";
 var popIO=new IntersectionObserver(function(es){es.forEach(function(e){
   if(!e.isIntersecting)return;var id=e.target.id,m=POP[id];if(!m||id===lastPop)return;lastPop=id;dockHidden=false;
@@ -573,6 +630,57 @@ addEventListener('scroll',ui,{passive:true});ui();
 tt.addEventListener('click',function(){lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:'smooth'})});
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400)},function(){})})});
 document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});
+})();
+</script>
+
+<script>
+/* ===== "See it run": three demo workflows with sample data ===== */
+(function(){
+var FLOWS=[
+ {id:"lead",tab:"⚡ AI lead pipeline",title:"New lead → CRM in seconds",sub:"n8n · Claude API · GoHighLevel · Airtable",
+  nodes:[["📣","Facebook Lead Ad","trigger · new lead"],["🔗","Webhook","POST /lead-intake"],["🧹","Clean & dedupe","n8n Code node"],["🧠","AI qualify","Claude API · score + tags"],["📇","GoHighLevel","create contact · pipeline stage"],["🗂️","Airtable","sync row"],["🔔","Notify sales","Slack + email"]],
+  log:[["Webhook received payload (412 bytes)"],["Normalized phone +1 (555) 010-2233, email lowercased"],["Duplicate check: no existing contact"],["Claude: intent=high, budget=$3k–5k, tags=[roof-repair, urgent]"],["GHL: contact created, moved to stage \"Hot lead\""],["Airtable: row added to Leads table"],["Slack #sales: \"🔥 Hot lead: Jane D. (roof repair)\""]],
+  out:{lead:{name:"Jane Demo",email:"jane@example.com",phone:"+15550102233",source:"fb_lead_ad"},ai:{intent:"high",budget:"$3k-5k",tags:["roof-repair","urgent"],summary:"Needs roof repair after storm, wants quote this week."},ghl:{contact_id:"demo_7Hk2",pipeline:"Sales",stage:"Hot lead"},airtable:{record:"recDemo91"},duration_ms:1840},
+  code:"// n8n Code node: clean the lead before AI and CRM steps\nconst lead = $json.body;\n\nconst clean = {\n  name: lead.full_name?.trim(),\n  email: lead.email?.toLowerCase().trim(),\n  phone: lead.phone?.replace(/[^+\\d]/g, ''),\n  source: 'fb_lead_ad',\n};\n\n// Stop bad data early instead of failing in the CRM\nif (!clean.email && !clean.phone) {\n  throw new Error('Lead has no email or phone');\n}\n\nreturn [{ json: clean }];"},
+ {id:"content",tab:"🎬 AI content pipeline",title:"One brief → ready-to-post assets",sub:"n8n · Claude · image + video models · FFmpeg",
+  nodes:[["📝","Brief form","product + audience"],["✍️","Claude","3 hooks + script"],["🖼️","Image model","product scenes"],["🎞️","Video model","5s clips"],["✂️","FFmpeg","9:16 · 1:1 · 16:9"],["📁","Review folder","Drive + Slack"]],
+  log:[["Brief received: \"Cold brew coffee · busy parents\""],["Claude: 3 hooks + 30s script generated"],["Image model: 4 scenes rendered"],["Video model: 4 clips (5s each)"],["FFmpeg: 12 files exported (3 sizes × 4)"],["Uploaded to Drive /Review, Slack notified"]],
+  out:{brief:"Cold brew coffee for busy parents",hooks:["Your 6am self will thank you.","Coffee that's ready before the kids are.","Stop reheating cold coffee. Start drinking it."],assets:{images:4,clips:4,exports:["9x16","1x1","16x9"]},folder:"Drive/Review/cold-brew-demo",duration_ms:94200},
+  code:"// Prompt template used in the Claude step\nconst prompt = `\nYou write short-form video ads.\nProduct: ${brief.product}\nAudience: ${brief.audience}\n\nReturn JSON only:\n{\n  \"hooks\": [3 hooks, max 8 words each],\n  \"script\": \"30-second script, 4 scenes\",\n  \"scenes\": [{\"prompt\": \"image prompt\", \"seconds\": 5}]\n}`;\n\n// Validate before spending money on image/video models\nconst out = JSON.parse(response);\nif (out.hooks?.length !== 3) throw new Error('Bad AI output');"},
+ {id:"qa",tab:"🧪 QA test run",title:"Every change tested before it ships",sub:"GitHub Actions · Playwright · bug report",
+  nodes:[["🔀","Git push","main branch"],["⚙️","CI pipeline","GitHub Actions"],["🎭","Playwright","12 end-to-end tests"],["🐞","Bug report","video + steps"],["🔔","Notify team","Slack"]],
+  log:[["Push detected: \"fix: checkout form\""],["CI: install + build (38s)"],["Playwright: 11 passed, 1 failed (checkout › coupon code)",1],["Bug report created with video, steps and expected vs actual"],["Slack #dev: \"1 test failed, release blocked\""]],
+  fail:2,
+  out:{run:"ci-demo-482",tests:{passed:11,failed:1,total:12},failed:[{test:"checkout › applies coupon code",expected:"Total $90.00",actual:"Total $100.00",video:"artifacts/coupon.webm"}],release:"blocked until fixed",duration_ms:71000},
+  code:"// Playwright: the test that caught the bug\nimport { test, expect } from '@playwright/test';\n\ntest('checkout applies coupon code', async ({ page }) => {\n  await page.goto('/checkout');\n  await page.getByLabel('Coupon').fill('SAVE10');\n  await page.getByRole('button', { name: 'Apply' }).click();\n\n  await expect(page.getByTestId('total'))\n    .toHaveText('$90.00');\n});"}
+];
+var tabs=document.getElementById('dtabs'),nodesEl=document.getElementById('dnodes'),title=document.getElementById('dtitle'),pane=document.getElementById('dpane'),runBtn=document.getElementById('drun'),stabs=document.getElementById('stabs');
+if(!tabs)return;
+var cur=FLOWS[0],view="log",logHTML="",running=false,timer=null;
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function json(o){return esc(JSON.stringify(o,null,2)).replace(/(&quot;|")([^"\n]+)\1:/g,'<span class="k">"$2"</span>:').replace(/: "([^"\n]*)"/g,': <span class="s">"$1"</span>')}
+function code(s){return esc(s).split('\n').map(function(l){return /^\s*\/\//.test(l)?'<span class="c">'+l+'</span>':l}).join('\n')}
+function show(){pane.innerHTML=view==="log"?(logHTML||'<span class="t">Press ▶ Run workflow to start.</span>'):view==="out"?(logHTML.indexOf('finished')>-1?json(cur.out):'<span class="t">Run the workflow to see the output.</span>'):code(cur.code)}
+function draw(){title.innerHTML=esc(cur.title)+'<small>'+esc(cur.sub)+'</small>';
+  nodesEl.innerHTML=cur.nodes.map(function(n,i){return '<div class="node" data-i="'+i+'"><div class="ic">'+n[0]+'</div><div><b>'+esc(n[1])+'</b><span>'+esc(n[2])+'</span></div><div class="st">idle</div></div>'}).join('');
+  logHTML="";show()}
+tabs.innerHTML=FLOWS.map(function(f,i){return '<button type="button" role="tab" data-i="'+i+'" aria-selected="'+(i===0)+'">'+f.tab+'</button>'}).join('');
+tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||running)return;tabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});cur=FLOWS[+b.dataset.i];draw()});
+stabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;stabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});view=b.dataset.p;show()});
+function stamp(ms){var d=new Date(Date.UTC(2025,0,1,9,0,0)+ms);return d.toISOString().slice(11,23)}
+runBtn.addEventListener('click',function(){if(running)return;running=true;runBtn.disabled=true;runBtn.textContent='● Running…';
+  var els=nodesEl.querySelectorAll('.node');els.forEach(function(n){n.className='node';n.querySelector('.st').textContent='idle'});
+  logHTML='<span class="t">'+stamp(0)+'</span> <span class="k">▶ Workflow started</span>\n';view="log";stabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.p==="log")});show();
+  var i=0,t=0;
+  (function step(){
+    if(i>0){var prev=els[i-1],failed=cur.fail===i-1;prev.className='node '+(failed?'fail':'done');prev.querySelector('.st').textContent=failed?'✗ 1 failed':'✓ '+(120+((i*137)%600))+'ms'}
+    if(i>=els.length){logHTML+='<span class="t">'+stamp(t+40)+'</span> '+(cur.fail!=null?'<span class="warn">■ Workflow finished · issue caught before release</span>':'<span class="ok">■ Workflow finished · all steps passed</span>')+'\n';show();running=false;runBtn.disabled=false;runBtn.textContent='↻ Run again';return}
+    var el=els[i];el.className='node active';el.querySelector('.st').textContent='running…';el.scrollIntoView&&false;
+    t+=180+((i*251)%700);var L=cur.log[i]||[""];
+    logHTML+='<span class="t">'+stamp(t)+'</span> '+(L[1]?'<span class="err">'+esc(L[0])+'</span>':esc(L[0]))+'\n';show();pane.scrollTop=pane.scrollHeight;
+    i++;timer=setTimeout(step,matchMedia('(prefers-reduced-motion: reduce)').matches?150:750)})();
+});
+draw();
 })();
 </script>
 </body>
