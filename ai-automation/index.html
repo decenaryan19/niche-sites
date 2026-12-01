@@ -3,149 +3,304 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ryan Decena | GoHighLevel &amp; AI Automation Specialist</title>
-<meta name="description" content="GoHighLevel, n8n, Make.com and Zapier automations built and tested by Ryan Decena, a former QA automation engineer. Lead capture, CRM pipelines, follow-ups and AI workflows.">
-<meta property="og:title" content="Ryan Decena | GHL & AI Automation">
-<meta property="og:description" content="Automations that get tested before they reach your leads.">
+<title>Ryan Decena | Fullstack VA · QA, Web &amp; AI Automation</title>
+<meta name="description" content="Fullstack virtual assistant from the Philippines: QA testing, frontend, backend and APIs, and AI automation (GoHighLevel, n8n, Make, Zapier, AI agents). Async, fixed-price, tested before handover.">
+<meta property="og:title" content="Ryan Decena | Fullstack VA">
+<meta property="og:description" content="Frontend, backend, QA testing and AI automation in one VA. Async, fixed-price, tested before it ships.">
 <meta property="og:image" content="https://ai.decenaryan.site/og.jpg">
 <meta property="og:url" content="https://ai.decenaryan.site/">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#070b14">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--accent:#38BDF8;--accent-2:#10B981;--on-accent:#04121d}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 4px}
-.flow span{font-family:var(--f-mono);font-size:12px;padding:6px 10px;border-radius:8px;background:#0b1326;border:1px solid var(--line)}
-.flow i{color:var(--accent);font-style:normal}
-.case{display:grid;gap:6px}
-.case .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2);margin-top:10px}
+/* Control-room look: deep navy, cyan signal, orange for actions. Display: Space Grotesk; body: Inter; data: JetBrains Mono */
+:root{
+  --bg:#070b14;--bg2:#0b1120;--panel:#0f1729;--panel2:#131d33;--line:#1e2a44;--ink:#e8eef9;--muted:#8a98b4;
+  --cyan:#38bdf8;--green:#34d399;--orange:#f28c28;--violet:#8b7cf6;--pink:#f472b6;
+  --f-display:"Space Grotesk",system-ui,sans-serif;--f-body:"Inter",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,4.8vw,56px);line-height:1.02;margin:14px 0}
+.intro{color:var(--muted);max-width:60ch;font-size:17px}
+section{padding:110px 0;position:relative}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--f-body);transition:transform .2s,box-shadow .25s,border-color .2s,background .2s}
+.btn.pri{background:var(--orange);color:#160b02;box-shadow:0 0 0 1px #f28c2855,0 10px 30px #f28c2840}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #f28c28,0 16px 40px #f28c2860}
+.btn.ghost{border-color:var(--line);background:#0f1729aa;color:var(--ink)}
+.btn.ghost:hover{border-color:var(--cyan)}
+.btn.sm{padding:9px 15px;font-size:13px;border-radius:10px}
+
+/* nav */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.top.solid{background:#070b14d9;backdrop-filter:blur(14px);border-color:var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.brand{font-family:var(--f-display);font-weight:700;text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand b{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#05101e;font-size:13px}
+.brand span{color:var(--muted);font-weight:500}
+nav.top ul{display:flex;gap:26px;list-style:none;font-size:14px;color:var(--muted)}
+nav.top ul a{text-decoration:none}nav.top ul a:hover{color:var(--ink)}
+@media (max-width:880px){nav.top ul{display:none}}
+.brand,.btn{white-space:nowrap}
+@media (max-width:520px){.brand span{display:none}}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;padding:120px 0 70px;position:relative;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 22% 55%,#070b14 10%,transparent 70%),linear-gradient(transparent 70%,var(--bg));z-index:1;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(44px,7.4vw,96px);line-height:.96;max-width:12ch;margin:18px 0 22px}
+.hero h1 .w{display:inline-block;will-change:transform}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero h1 em,.hero h1 em .w{background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{font-size:clamp(17px,1.9vw,20px);color:#b5c2da;max-width:52ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.badges span{font-family:var(--f-mono);font-size:12px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#0b1120cc;color:#b5c2da}
+.badges i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 10px var(--green)}
+.scrollhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.2em}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2)}
+@media (max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}}
+.metric{padding:26px 22px;border-right:1px solid var(--line)}
+.metric:last-child{border-right:0}
+@media (max-width:760px){.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.metric b{display:block;font-family:var(--f-display);font-size:clamp(32px,4vw,46px);line-height:1;font-variant-numeric:tabular-nums}
+.metric > span{font-size:13px;color:var(--muted)}
+
+/* tool marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;margin-top:70px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq .row{display:flex;gap:40px;width:max-content;animation:mq 40s linear infinite;font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.marq .row span::before{content:"◆";color:var(--cyan);margin-right:12px;font-size:9px;vertical-align:2px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* stack (pinned horizontal on desktop) */
+.stack-sec{padding:0;overflow:hidden}
+.stack-head{padding-block:110px 30px}
+.stack-track{display:flex;gap:22px;padding:10px max(20px,calc((100vw - 1180px)/2 + 20px)) 110px;width:max-content}
+.layer{width:min(520px,82vw);flex:none;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:30px;position:relative;overflow:hidden}
+.layer::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;background:linear-gradient(140deg,var(--c),transparent 55%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.layer .num{font-family:var(--f-mono);font-size:12px;color:var(--c)}
+.layer h3{font-size:clamp(26px,3vw,34px);margin:8px 0 10px}
+.layer p{color:var(--muted)}
+.layer ul{list-style:none;margin:18px 0;display:grid;gap:8px}
+.layer li{display:flex;gap:10px;font-size:15px}
+.layer li::before{content:"→";color:var(--c);font-family:var(--f-mono)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-family:var(--f-mono);font-size:12px;padding:5px 10px;border-radius:8px;background:#ffffff08;border:1px solid var(--line);color:#c6d2e8}
+.glyph{position:absolute;right:-20px;top:-20px;font-family:var(--f-mono);font-size:120px;font-weight:700;color:var(--c);opacity:.07;line-height:1}
+@media (max-width:880px){.stack-track{flex-direction:column;width:auto;padding:10px 20px 90px}.layer{width:auto}}
+
+/* proof */
+.cases{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:40px}
+.case{grid-column:span 4;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:10px;align-content:start;transition:border-color .25s,transform .25s;min-width:0}
+.case:hover{border-color:#38bdf866;transform:translateY(-4px)}
+.case.wide{grid-column:span 8}
+@media (max-width:980px){.case,.case.wide{grid-column:span 6}}
+@media (max-width:640px){.case,.case.wide{grid-column:span 12}}
+.case .tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--cyan))}
+.case h3{font-size:21px;line-height:1.2}
 .case p{color:var(--muted);font-size:15px}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.stack{display:flex;flex-wrap:wrap;gap:8px}
-.stack span{padding:8px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px}
-.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:8px}
-.qa div{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--muted)}
-.qa div::before{content:"✓";color:var(--accent-2);font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--f-mono);font-size:12px}
+.flow span{padding:5px 9px;border-radius:7px;background:#ffffff08;border:1px solid var(--line)}
+.flow i{font-style:normal;color:var(--cyan)}
+.big{font-family:var(--f-display);font-size:56px;line-height:1;color:var(--green)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+
+/* async */
+.async{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media (max-width:880px){.async{grid-template-columns:1fr}}
+.timeline{display:grid;gap:14px}
+.tstep{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.tstep b{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-mono);color:var(--bg);background:var(--cyan)}
+.tstep h3{font-size:18px}
+.tstep p{color:var(--muted);font-size:15px}
+.nocall{border:1px dashed #34d39966;border-radius:18px;padding:26px;background:#34d39908}
+.nocall h3{font-size:22px;margin-bottom:12px}
+.nocall li{list-style:none;display:flex;gap:10px;padding:6px 0;color:#c6d2e8}
+.nocall li::before{content:"✓";color:var(--green);font-weight:700}
+
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+@media (max-width:980px){.pk{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.pk{grid-template-columns:1fr}}
+.pack{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--panel);display:grid;gap:10px;align-content:start;position:relative;overflow:hidden}
+.pack .ico{font-size:26px}
+.pack h3{font-size:19px}
+.pack p,.pack li{color:var(--muted);font-size:14px}
+.pack ul{margin-left:18px;display:grid;gap:4px}
+.pack .out{font-family:var(--f-mono);font-size:11px;color:var(--green);margin-top:6px}
+
+/* experience */
+.xp{display:grid;gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.xrow{display:grid;grid-template-columns:150px 1fr 1.3fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+@media (max-width:760px){.xrow{grid-template-columns:1fr;gap:4px}}
+.xrow .when{font-family:var(--f-mono);font-size:13px;color:var(--cyan)}
+.xrow h3{font-size:19px}
+.xrow h3 small{display:block;font-family:var(--f-body);font-weight:500;font-size:13px;color:var(--muted);letter-spacing:0}
+.xrow p{color:var(--muted);font-size:15px}
+
+/* contact */
+.contact{border:1px solid var(--line);border-radius:26px;padding:clamp(28px,6vw,64px);background:radial-gradient(ellipse 70% 90% at 100% 0%,#38bdf81f,transparent),radial-gradient(ellipse 60% 80% at 0% 100%,#f28c281a,transparent),var(--panel);display:grid;gap:20px;text-align:left}
+.contact h2{max-width:16ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.row code{font-family:var(--f-mono);font-size:14px;user-select:all;word-break:break-all}
+.copy{font:inherit;font-size:12px;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer}
+
+footer{padding:34px 0 110px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
+
+/* floating dock + back to top */
+.dock{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:50;transform:translate(-50%,150%);transition:transform .5s cubic-bezier(.2,1.2,.3,1);display:flex;align-items:center;gap:14px;background:#0f1729f0;backdrop-filter:blur(14px);border:1px solid #38bdf844;border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 20px 50px #000b;max-width:calc(100vw - 32px)}
+.dock.show{transform:translate(-50%,0)}
+.dock p{font-size:14px;line-height:1.3;min-width:0}.dock p b{display:block;font-family:var(--f-display)}.dock p span{font-size:12px;color:var(--muted)}
+@media (max-width:560px){.dock p span{display:none}}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(90px,calc(env(safe-area-inset-bottom) + 90px));z-index:49;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}.totop:hover{border-color:var(--cyan);color:var(--cyan)}
+.totop svg{width:20px;height:20px}
+.progress{position:fixed;left:0;top:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--green),var(--orange));z-index:60;width:100%;transform-origin:0 50%;transform:scaleX(0)}
+.cursor{position:fixed;left:0;top:0;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,#38bdf814,transparent 65%);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
+@media (pointer:fine){.cursor{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<nav class="top"><div class="wrap">
-  <a class="brand" href="#top">Ryan Decena <span>/ automation</span></a>
-  <ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#about">About</a></li></ul>
-  <a class="btn solid sm" href="#contact">Book a call</a>
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<nav class="top" id="nav"><div class="wrap">
+  <a class="brand" href="#top"><b>RD</b>Ryan Decena <span>/ fullstack VA</span></a>
+  <ul><li><a href="#stack">Stack</a></li><li><a href="#proof">Proof</a></li><li><a href="#async">How I work</a></li><li><a href="#packages">Packages</a></li><li><a href="#experience">Experience</a></li></ul>
+  <a class="btn pri sm" href="#contact">Send a brief</a>
 </div></nav>
 
 <main id="top">
-<header class="hero"><div class="wrap">
-  <span class="mono">GoHighLevel &amp; AI automation</span>
-  <h1>Automations that are <em>tested</em> before they touch your leads.</h1>
-  <p class="lead">I build GoHighLevel systems and n8n, Make and Zapier workflows that capture, route and follow up with leads automatically. I used to be a QA automation engineer, so I test every trigger and edge case before handover.</p>
-  <div class="cta"><a class="btn solid" href="#work">See what I've built</a><a class="btn ghost" href="#contact">Tell me your bottleneck</a></div>
-  <div class="facts">
-    <div><b>GHL</b><span>workflows, pipelines, funnels, RBAC</span></div>
-    <div><b>n8n · Make · Zapier</b><span>multi-app automation</span></div>
-    <div><b>−80%</b><span>regression runtime cut at Globe Telecom</span></div>
+<header class="hero">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="mono reveal">Fullstack VA · QA · Web · AI automation</div>
+    <h1 id="headline">One VA for your whole stack. <em>Tested before it ships.</em></h1>
+    <p class="lead reveal">Frontend, backend, QA testing and AI automation in one person. I work async on fixed-price deliverables and send Loom updates instead of filling your calendar with meetings.</p>
+    <div class="cta reveal"><a class="btn pri" href="#contact">Send me your brief →</a><a class="btn ghost" href="#proof">See the proof</a></div>
+    <div class="badges reveal"><span><i></i>Available now</span><span>US / UK hours</span><span>Async · Loom updates</span><span>Paid via Wise</span></div>
   </div>
-</div></header>
+  <div class="scrollhint">SCROLL</div>
+</header>
 
-<section id="work"><div class="wrap">
-  <span class="mono">Work</span>
-  <h2>Systems I've built</h2>
-  <p class="intro">Client details stay private, so these describe the problem, the build and the tools.</p>
-  <div class="grid g3">
-    <article class="card case">
-      <span class="tag">Agency lead pipeline</span>
-      <h3>Leads routed into GHL without drops</h3>
-      <div class="k">Problem</div><p>Leads arrived from several apps and some never reached the CRM or a follow-up.</p>
-      <div class="k">Build</div>
-      <div class="flow"><span>Form / ad</span><i>→</i><span>Webhook</span><i>→</i><span>n8n</span><i>→</i><span>GHL pipeline</span><i>→</i><span>Airtable</span></div>
-      <p>Custom webhooks and REST payloads connecting GHL with external databases, AI models and Airtable.</p>
-    </article>
-    <article class="card case">
-      <span class="tag">CRM governance</span>
-      <h3>GHL sub-accounts set up safely</h3>
-      <div class="k">Problem</div><p>An agency with many users and sub-accounts needed each person to see only what they should.</p>
-      <div class="k">Build</div>
-      <div class="flow"><span>Audit</span><i>→</i><span>Roles &amp; RBAC</span><i>→</i><span>Permissions</span><i>→</i><span>Docs</span></div>
-      <p>Security audits, sub-account governance and role-based access control across the agency.</p>
-    </article>
-    <article class="card case">
-      <span class="tag">AI content workflow</span>
-      <h3>n8n video &amp; image generation</h3>
-      <div class="k">Problem</div><p>Making many ad and social assets by hand was slow.</p>
-      <div class="k">Build</div>
-      <div class="flow"><span>Brief</span><i>→</i><span>n8n</span><i>→</i><span>AI model</span><i>→</i><span>Assets</span><i>→</i><span>Review</span></div>
-      <p>Workflows that generate and process video and image assets for content production.</p>
-    </article>
-    <article class="card case">
-      <span class="tag">Funnels</span>
-      <h3>GHL funnels for local businesses</h3>
-      <p>Funnels including a fitness gym funnel, connected to GHL pipelines and follow-ups.</p>
-      <div class="links"><a class="btn ghost sm" href="https://app.gohighlevel.com/v2/preview/2akWfqTkj8evYn5LhoWl" target="_blank" rel="noopener">Nova Fitness Gym funnel</a><a class="btn ghost sm" href="https://app.gohighlevel.com/v2/preview/LMPDcljJlbSZhrbW9jx4" target="_blank" rel="noopener">GHL funnel</a></div>
-    </article>
-    <article class="card case">
-      <span class="tag">AI agents</span>
-      <h3>My own AI freelance office</h3>
-      <p>A team of AI agents (job hunter, content creator, resume builder, web builder) that share one memory and hand work to each other. I use it to run my freelance business.</p>
-    </article>
-    <article class="card case">
-      <span class="tag">Walkthrough</span>
-      <h3>Watch me explain a build</h3>
-      <p>A short Loom on how I approach GHL and AI automation.</p>
-      <div class="links"><a class="btn ghost sm" href="https://www.loom.com/share/91a718c3711f41ccbae9c949c18e4f8a" target="_blank" rel="noopener">Watch on Loom</a></div>
-    </article>
+<div class="wrap">
+  <div class="metrics reveal">
+    <div class="metric"><b><span data-count="80" data-prefix="−">0</span>%</b><span>regression runtime cut at Globe Telecom</span></div>
+    <div class="metric"><b><span data-count="100">0</span></b><span>Google PageSpeed score on a client site</span></div>
+    <div class="metric"><b><span data-count="4">0</span></b><span>layers: QA, frontend, backend, automation</span></div>
+    <div class="metric"><b><span data-count="9">0</span>+</b><span>live client websites and funnels</span></div>
+  </div>
+</div>
+<div class="marq" aria-label="Tools I use"><div class="row" id="marqrow"></div></div>
+
+<section class="stack-sec" id="stack">
+  <div class="wrap stack-head">
+    <div class="mono reveal">The stack</div>
+    <h2 class="reveal">Four layers. One person who tests all of them.</h2>
+    <p class="intro reveal">Most teams hire a developer, a tester and an automation person, then spend the week in meetings between them. I cover all four layers and hand over work that has already been tested.</p>
+  </div>
+  <div class="stack-track" id="track">
+    <article class="layer" style="--c:var(--green)"><div class="glyph">QA</div><div class="num">01 / QA TESTING</div><h3>Testing &amp; quality</h3><p>Former QA automation engineer at Sun Life Financial and Globe Telecom.</p>
+      <ul><li>End-to-end test suites for web and mobile</li><li>Regression, API and load testing</li><li>Bug reports with steps, video and severity</li></ul>
+      <div class="chips"><span>Playwright</span><span>Cypress</span><span>Selenium</span><span>Appium</span><span>Robot Framework</span><span>Postman</span><span>LoadRunner</span></div></article>
+    <article class="layer" style="--c:var(--cyan)"><div class="glyph">UI</div><div class="num">02 / FRONTEND</div><h3>Websites &amp; landing pages</h3><p>Fast, mobile-first sites that load before visitors lose interest.</p>
+      <ul><li>Responsive builds and redesigns</li><li>Landing pages and GHL funnels</li><li>PageSpeed and technical SEO fixes</li></ul>
+      <div class="chips"><span>HTML/CSS/JS</span><span>React</span><span>Vue</span><span>Tailwind</span><span>WordPress</span><span>Elementor</span></div></article>
+    <article class="layer" style="--c:var(--violet)"><div class="glyph">API</div><div class="num">03 / BACKEND &amp; APIS</div><h3>Backend, APIs &amp; data</h3><p>The plumbing behind the page: data, integrations and deployments.</p>
+      <ul><li>REST and GraphQL integrations, webhooks</li><li>PHP and Python work, Odoo modules</li><li>Deploys, DNS and caching on Cloudflare</li></ul>
+      <div class="chips"><span>PHP</span><span>Python</span><span>REST</span><span>GraphQL</span><span>Airtable</span><span>GitHub</span><span>Cloudflare</span><span>Vercel</span></div></article>
+    <article class="layer" style="--c:var(--orange)"><div class="glyph">AI</div><div class="num">04 / AI AUTOMATION</div><h3>AI automation &amp; agents</h3><p>Workflows that capture, route and follow up without anyone touching them.</p>
+      <ul><li>GoHighLevel pipelines, workflows and funnels</li><li>n8n, Make and Zapier integrations</li><li>AI agents built with Claude Code and LLM APIs</li></ul>
+      <div class="chips"><span>GoHighLevel</span><span>n8n</span><span>Make.com</span><span>Zapier</span><span>OpenAI</span><span>Claude</span><span>Claude Code</span></div></article>
+  </div>
+</section>
+
+<section id="proof"><div class="wrap">
+  <div class="mono reveal">Proof</div>
+  <h2 class="reveal">Things I've built and tested</h2>
+  <p class="intro reveal">Client details stay private, so most of these describe the problem, the build and the result.</p>
+  <div class="cases">
+    <article class="case wide reveal" style="--c:var(--orange)"><span class="tag">AI automation · GHL</span><h3>Agency lead pipeline with zero dropped leads</h3><p>Leads came in from several apps and some never reached the CRM. I connected them through webhooks and REST payloads into GHL pipelines, external databases, AI models and Airtable.</p>
+      <div class="flow"><span>Form / ad</span><i>→</i><span>Webhook</span><i>→</i><span>n8n</span><i>→</i><span>GHL pipeline</span><i>→</i><span>Airtable</span><i>→</i><span>Follow-up</span></div></article>
+    <article class="case reveal" style="--c:var(--green)"><span class="tag">QA · Globe Telecom</span><div class="big">−80%</div><h3>Regression runtime</h3><p>Automated web and mobile regression with Java, Selenium and Robot Framework.</p></article>
+    <article class="case reveal" style="--c:var(--green)"><span class="tag">QA · Sun Life Financial</span><h3>Fintech test suites</h3><p>End-to-end suites in Playwright and Cypress, plus load testing with LoadRunner and VuGen.</p></article>
+    <article class="case reveal" style="--c:var(--cyan)"><span class="tag">Frontend</span><div class="big" style="color:var(--cyan)">100</div><h3>PageSpeed score</h3><p>Script optimization, minification and caching on a client build.</p></article>
+    <article class="case reveal" style="--c:var(--violet)"><span class="tag">Backend · CRM</span><h3>GHL governance &amp; RBAC</h3><p>Sub-account governance, user permissions, role-based access and security audits across an agency.</p></article>
+    <article class="case wide reveal" style="--c:var(--orange)"><span class="tag">AI agents</span><h3>My own AI office of agents</h3><p>A team of AI agents in Claude Code (job research, proposals, resumes, content and website builds) that share one memory and report to a live dashboard. I use it to run my own freelance business, and I can build the same kind of system for yours.</p>
+      <div class="flow"><span>Brief</span><i>→</i><span>Boss agent</span><i>→</i><span>Specialist agents</span><i>→</i><span>Shared memory</span><i>→</i><span>Review</span></div></article>
+    <article class="case reveal" style="--c:var(--cyan)"><span class="tag">Live work</span><h3>Websites &amp; funnels</h3><p>Open them and test them yourself.</p>
+      <div class="links"><a class="btn ghost sm" href="https://rhinodecks.ca/" target="_blank" rel="noopener">Rhino Decks ↗</a><a class="btn ghost sm" href="https://bcbuildingdoctors.ca/" target="_blank" rel="noopener">BC Building Doctors ↗</a><a class="btn ghost sm" href="https://therecapgroup.com/" target="_blank" rel="noopener">The Recap Group ↗</a><a class="btn ghost sm" href="https://app.gohighlevel.com/v2/preview/2akWfqTkj8evYn5LhoWl" target="_blank" rel="noopener">GHL gym funnel ↗</a><a class="btn ghost sm" href="https://www.loom.com/share/91a718c3711f41ccbae9c949c18e4f8a" target="_blank" rel="noopener">Loom walkthrough ↗</a></div></article>
   </div>
 </div></section>
 
-<section id="services"><div class="wrap">
-  <span class="mono">Services</span>
-  <h2>Where I can help</h2>
-  <div class="grid g3">
-    <div class="card"><span class="tag">GoHighLevel</span><h3>GHL setup &amp; cleanup</h3><ul><li>Pipelines, workflows and triggers</li><li>Funnels and forms</li><li>Sub-accounts, permissions, A2P</li></ul></div>
-    <div class="card"><span class="tag">Integrations</span><h3>Connect your apps</h3><ul><li>n8n, Make.com, Zapier</li><li>Webhooks and REST / GraphQL APIs</li><li>Airtable, Google Sheets, CRMs</li></ul></div>
-    <div class="card"><span class="tag">AI</span><h3>AI inside your workflow</h3><ul><li>OpenAI and Claude API steps</li><li>Lead qualification and replies</li><li>Content generation pipelines</li></ul></div>
-  </div>
-  <h3 style="margin:36px 0 12px;font-size:18px">Stack</h3>
-  <div class="stack"><span>GoHighLevel</span><span>n8n</span><span>Make.com</span><span>Zapier</span><span>Airtable</span><span>OpenAI API</span><span>Claude API</span><span>Webhooks</span><span>REST / GraphQL</span><span>Postman</span><span>Playwright</span><span>WordPress</span></div>
-</div></section>
-
-<section id="process"><div class="wrap">
-  <span class="mono">Process</span>
-  <h2>Built like an engineer, tested like QA</h2>
-  <div class="steps">
-    <div class="step"><h3>Map</h3><p>We walk through your current process and where leads or time get lost.</p></div>
-    <div class="step"><h3>Build</h3><p>I build the workflow in your GHL, n8n, Make or Zapier account.</p></div>
-    <div class="step"><h3>Test</h3><p>Every trigger, branch and failure case gets tested with real-looking data.</p></div>
-    <div class="step"><h3>Hand over</h3><p>A Loom walkthrough and short docs so your team can run it.</p></div>
-  </div>
-  <div class="qa">
-    <div>Test leads through every branch</div><div>Error alerts when a step fails</div><div>Duplicate and empty-field checks</div><div>Written handover, not just a link</div>
+<section id="async"><div class="wrap">
+  <div class="async">
+    <div>
+      <div class="mono reveal">How I work</div>
+      <h2 class="reveal">Async by default. Results you can check.</h2>
+      <p class="intro reveal">You send the brief, I send a fixed quote, then you get finished, tested work with a Loom showing exactly what changed.</p>
+      <div class="nocall reveal" style="margin-top:30px">
+        <h3>What you get instead of meetings</h3>
+        <ul><li>A written plan and fixed price before I start</li><li>Loom video updates you watch when it suits you</li><li>Tested work with a short test report</li><li>Handover docs so your team can run it</li><li>A quick call only when you want one</li></ul>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="tstep reveal"><b>01</b><div><h3>Brief</h3><p>Tell me the goal, the tools you use and the deadline, in writing or a short Loom.</p></div></div>
+      <div class="tstep reveal"><b>02</b><div><h3>Fixed quote</h3><p>I reply with the scope, the price and the delivery date. No hourly surprises.</p></div></div>
+      <div class="tstep reveal"><b>03</b><div><h3>Build &amp; test</h3><p>I build it, then test every path: happy path, edge cases and failures.</p></div></div>
+      <div class="tstep reveal"><b>04</b><div><h3>Loom handover</h3><p>You get a Loom walkthrough, the test results and simple docs.</p></div></div>
+    </div>
   </div>
 </div></section>
 
-<section id="about"><div class="wrap about">
-  <img src="ryan-decena.png" alt="Ryan Decena" width="200" height="200" loading="lazy">
-  <div>
-    <span class="mono">About</span>
-    <h2>Hi, I'm Ryan.</h2>
-    <p>I'm an IT graduate from Quezon City. I spent three years in engineering roles: programmer at Sky Cable, then QA automation engineer at Globe Telecom and Sun Life Financial, where I automated test suites with Selenium, Playwright and Cypress.</p>
-    <p>Since 2025 I've built GoHighLevel and AI automations for international clients. The QA habit stayed: nothing ships until I've tried to break it.</p>
+<section id="packages"><div class="wrap">
+  <div class="mono reveal">Packages</div>
+  <h2 class="reveal">Pick a deliverable</h2>
+  <p class="intro reveal">Every package is fixed-price after a quick brief. Not sure which one? Send the problem and I'll suggest one.</p>
+  <div class="pk">
+    <article class="pack reveal"><div class="ico">🧪</div><h3>QA test suite</h3><p>Automated tests for your web app or site.</p><ul><li>Playwright or Cypress suite</li><li>Critical user flows covered</li><li>Bug report with videos</li></ul><div class="out">OUTPUT: tests + report</div></article>
+    <article class="pack reveal"><div class="ico">🖥️</div><h3>Website build or fix</h3><p>A new page or a faster, cleaner site.</p><ul><li>Landing page or full site</li><li>Mobile-first, SEO basics</li><li>PageSpeed improvements</li></ul><div class="out">OUTPUT: live site + Loom</div></article>
+    <article class="pack reveal"><div class="ico">⚙️</div><h3>Automation setup</h3><p>GHL, n8n, Make or Zapier workflows.</p><ul><li>Lead capture to follow-up</li><li>App integrations and webhooks</li><li>Tested with sample data</li></ul><div class="out">OUTPUT: workflow + docs</div></article>
+    <article class="pack reveal"><div class="ico">🤖</div><h3>AI agent build</h3><p>An AI assistant or agent team for a real task.</p><ul><li>Research, drafting or triage agents</li><li>Connected to your tools</li><li>Guardrails and human review</li></ul><div class="out">OUTPUT: agent + guide</div></article>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="mono reveal">Experience</div>
+  <h2 class="reveal">Where the skills come from</h2>
+  <div class="xp">
+    <div class="xrow reveal"><span class="when">2025 – 2026</span><h3>GHL &amp; AI Automation Specialist<small>Freelance · International clients</small></h3><p>Multi-app workflows and CRM infrastructure in GoHighLevel, n8n, Make and Zapier; webhooks and APIs into databases, AI models and Airtable; sub-accounts, permissions and RBAC.</p></div>
+    <div class="xrow reveal"><span class="when">2023 – 2025</span><h3>Web Designer &amp; Developer<small>Freelance · International clients</small></h3><p>Responsive sites in HTML/CSS/JS, PHP, React, Vue and WordPress/Elementor; 100% PageSpeed on a project; GitHub and Cloudflare deployments.</p></div>
+    <div class="xrow reveal"><span class="when">2024 – 2025</span><h3>QA Automation Engineer<small>Sun Life Financial</small></h3><p>End-to-end test suites with Playwright and Cypress for fintech apps; load testing with LoadRunner and VuGen.</p></div>
+    <div class="xrow reveal"><span class="when">2023 – 2024</span><h3>QA Automation Engineer<small>Globe Telecom</small></h3><p>Web and mobile regression with Java, Selenium and Robot Framework, cutting regression runtime by 80%.</p></div>
+    <div class="xrow reveal"><span class="when">2022 – 2023</span><h3>Programmer<small>Sky Cable</small></h3><p>Odoo HRMS and inventory modules in Python/XML, data migration and debugging.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <div class="contact" id="contact">
-    <span class="mono">Contact</span>
-    <h2>What's the one task you'd automate first?</h2>
-    <p style="color:var(--muted);max-width:60ch">Send me the tools you use and the step that eats the most time. I'll reply with how I'd automate it, usually within 24 hours (Philippine time).</p>
-    <div class="rows">
-      <div class="row">Email <code>ryan.barbacena.decena@gmail.com</code><button class="copy" data-copy="ryan.barbacena.decena@gmail.com">Copy</button></div>
-      <div class="row">GitHub <a href="https://github.com/decenaryan19" target="_blank" rel="noopener">decenaryan19</a> · LinkedIn <a href="https://www.linkedin.com/in/ryan-decena-aba878122" target="_blank" rel="noopener">ryan-decena</a></div>
-    </div>
-    <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="mailto:ryan.barbacena.decena@gmail.com?subject=Automation%20project">Email me</a></div>
+  <div class="contact reveal" id="contact">
+    <div class="mono">Contact</div>
+    <h2>Send the brief. Get a fixed quote.</h2>
+    <p class="intro">Tell me what you need built, fixed, tested or automated. I'll reply in writing with the scope, price and delivery date.</p>
+    <div class="row">Email <code>ryan.barbacena.decena@gmail.com</code><button class="copy" type="button" data-copy="ryan.barbacena.decena@gmail.com">Copy</button></div>
+    <div class="row">GitHub <a href="https://github.com/decenaryan19" target="_blank" rel="noopener">decenaryan19</a></div>
+    <div class="cta" style="margin-top:6px"><a class="btn pri" href="mailto:ryan.barbacena.decena@gmail.com?subject=Project%20brief&body=What%20I%20need%3A%0ATools%20we%20use%3A%0ADeadline%3A">Email my brief →</a><a class="btn ghost" href="https://calendar.app.google/1Cnuz5FxcMZ5GF5u5" target="_blank" rel="noopener">Prefer a quick call? Book one</a></div>
   </div>
 </div></section>
 </main>
@@ -154,6 +309,98 @@
   <span>© <span data-year>2026</span> Ryan Decena · Quezon City, Philippines</span>
   <span class="others"><a href="https://decenaryan.site">Main site</a><a href="https://video.decenaryan.site">Video editing</a><a href="https://smm.decenaryan.site">Social media</a></span>
 </div></footer>
-<script src="site.js"></script>
+
+<div class="dock" id="dock"><p><b>Need something built &amp; tested?</b><span>Send a brief, get a fixed quote.</span></p><a class="btn pri sm" href="#contact">Send a brief</a></div>
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fine=matchMedia('(pointer:fine)').matches;
+
+/* tools marquee */
+var TOOLS=["Playwright","Cypress","Selenium","Appium","Postman","LoadRunner","React","Vue","Tailwind","WordPress","Elementor","PHP","Python","REST","GraphQL","Cloudflare","GitHub","GoHighLevel","n8n","Make.com","Zapier","Airtable","OpenAI","Claude","Claude Code"];
+var mr=document.getElementById('marqrow');mr.innerHTML=TOOLS.concat(TOOLS).map(function(t){return '<span>'+t+'</span>'}).join('');
+
+/* ---------- 3D hero: a network of nodes with signals travelling along the links ---------- */
+(function(){
+  var cv=document.getElementById('gl');if(!window.THREE||!cv)return;
+  var r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));
+  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,100);cam.position.set(0,0,9);
+  var group=new THREE.Group();scene.add(group);
+  var N=innerWidth<700?70:120,pts=[],R=3.4;
+  for(var i=0;i<N;i++){var y=1-(i/(N-1))*2,rad=Math.sqrt(1-y*y),th=i*2.399963;pts.push(new THREE.Vector3(Math.cos(th)*rad*R,y*R,Math.sin(th)*rad*R))}
+  var COLS=[0x38bdf8,0x34d399,0x8b7cf6,0xf28c28];
+  var dotGeo=new THREE.SphereGeometry(.045,10,10);
+  pts.forEach(function(p,i){var m=new THREE.Mesh(dotGeo,new THREE.MeshBasicMaterial({color:COLS[i%4]}));m.position.copy(p);group.add(m)});
+  var edges=[],pos=[];
+  for(var a=0;a<N;a++)for(var b=a+1;b<N;b++){if(pts[a].distanceTo(pts[b])<1.25){edges.push([a,b]);pos.push(pts[a].x,pts[a].y,pts[a].z,pts[b].x,pts[b].y,pts[b].z)}}
+  var lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  group.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x38bdf8,transparent:true,opacity:.18})));
+  var core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,1),new THREE.MeshBasicMaterial({color:0x38bdf8,wireframe:true,transparent:true,opacity:.35}));group.add(core);
+  var core2=new THREE.Mesh(new THREE.IcosahedronGeometry(.7,0),new THREE.MeshBasicMaterial({color:0xf28c28,wireframe:true,transparent:true,opacity:.6}));group.add(core2);
+  var pulseGeo=new THREE.SphereGeometry(.07,8,8),pulses=[];
+  for(var k=0;k<(innerWidth<700?14:26);k++){var e=edges[Math.floor(Math.random()*edges.length)],m2=new THREE.Mesh(pulseGeo,new THREE.MeshBasicMaterial({color:COLS[k%4]}));group.add(m2);pulses.push({m:m2,e:e,t:Math.random(),s:.004+Math.random()*.01})}
+  var mx=0,my=0;addEventListener('pointermove',function(ev){mx=ev.clientX/innerWidth-.5;my=ev.clientY/innerHeight-.5},{passive:true});
+  function size(){var w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();group.position.x=w>900?2.6:0;group.position.y=w>900?0:-1.6;group.scale.setScalar(w>900?1:.8)}
+  size();addEventListener('resize',size);
+  var vis=true;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(cv);
+  var scrollRot=0;window.__heroScroll=function(p){scrollRot=p};
+  function tick(t){if(vis){group.rotation.y=t*.00008+mx*.5+scrollRot*1.2;group.rotation.x=my*.3+scrollRot*.4;core.rotation.x=t*.0004;core2.rotation.y=-t*.0007;
+    pulses.forEach(function(p){p.t+=p.s;if(p.t>1){p.t=0;p.e=edges[Math.floor(Math.random()*edges.length)]}p.m.position.lerpVectors(pts[p.e[0]],pts[p.e[1]],p.t)});
+    r.render(scene,cam)}if(!reduce)requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);
+})();
+
+/* ---------- smooth scrolling + cinematic scroll animations ---------- */
+var lenis=null;
+if(window.Lenis&&!reduce){lenis=new Lenis({lerp:.1,smoothWheel:true});
+  if(window.gsap&&window.ScrollTrigger){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0)}
+  else{(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0)}
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1&&document.querySelector(id)){e.preventDefault();lenis.scrollTo(id==="#top"?0:id,{offset:-70})}})});
+}
+
+if(window.gsap&&window.ScrollTrigger&&!reduce){
+  gsap.registerPlugin(ScrollTrigger);
+  /* headline: word-by-word rise */
+  var h=document.getElementById('headline');
+  (function split(el){[].slice.call(el.childNodes).forEach(function(n){if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w))}else{var s=document.createElement('span');s.className='w';s.textContent=w;f.appendChild(s)}});n.replaceWith(f)}else if(n.nodeType===1){split(n)}})})(h);
+  gsap.from('#headline .w',{yPercent:110,opacity:0,rotateX:-60,duration:1,ease:'power4.out',stagger:.05,delay:.15});
+  gsap.from('.hero .reveal',{y:30,opacity:0,duration:.9,ease:'power3.out',stagger:.12,delay:.5});
+  ScrollTrigger.create({trigger:'.hero',start:'top top',end:'bottom top',scrub:true,onUpdate:function(s){window.__heroScroll&&window.__heroScroll(s.progress)}});
+  gsap.to('.hero .wrap',{yPercent:-18,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  /* reveals */
+  gsap.utils.toArray('main > div .reveal, section .reveal').forEach(function(el){if(el.closest('.hero'))return;
+    gsap.from(el,{y:50,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}})});
+  /* counters */
+  gsap.utils.toArray('[data-count]').forEach(function(el){var o={v:0},n=+el.dataset.count,p=el.dataset.prefix||'';
+    gsap.to(o,{v:n,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%'},onUpdate:function(){el.textContent=p+Math.round(o.v)}})});
+  /* stack: pinned horizontal scroll on desktop */
+  var mm=gsap.matchMedia();
+  mm.add('(min-width: 881px)',function(){var tr=document.getElementById('track');
+    var dist=function(){return tr.scrollWidth-innerWidth};
+    gsap.to(tr,{x:function(){return -dist()},ease:'none',scrollTrigger:{trigger:'#stack',start:'top top',end:function(){return '+='+dist()},pin:true,scrub:1,invalidateOnRefresh:true}});
+    gsap.utils.toArray('.layer').forEach(function(l,i){gsap.from(l,{rotateY:-25,opacity:.3,transformPerspective:900,duration:1,scrollTrigger:{trigger:'#stack',start:'top+='+(i*120)+' top',end:'+=300',scrub:true}})});
+  });
+  mm.add('(max-width: 880px)',function(){gsap.utils.toArray('.layer').forEach(function(l){gsap.from(l,{y:60,opacity:0,duration:.9,scrollTrigger:{trigger:l,start:'top 88%'}})})});
+  /* scroll progress */
+  gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.3}});
+}else{document.querySelectorAll('[data-count]').forEach(function(el){el.textContent=(el.dataset.prefix||'')+el.dataset.count})}
+
+/* cursor glow, nav, dock, back to top */
+var cur=document.getElementById('cursor');if(fine&&!reduce)addEventListener('pointermove',function(e){cur.style.transform='translate('+(e.clientX-170)+'px,'+(e.clientY-170)+'px)'},{passive:true});
+var nav=document.getElementById('nav'),dock=document.getElementById('dock'),tt=document.getElementById('totop'),contact=document.getElementById('contact'),nearContact=false;
+new IntersectionObserver(function(es){nearContact=es[0].isIntersecting;ui()},{threshold:.15}).observe(contact);
+function ui(){var y=window.scrollY;nav.classList.toggle('solid',y>40);dock.classList.toggle('show',y>innerHeight*.8&&!nearContact);tt.classList.toggle('show',y>600)}
+addEventListener('scroll',ui,{passive:true});ui();
+tt.addEventListener('click',function(){lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:'smooth'})});
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400)},function(){})})});
+document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new Date().getFullYear()});
+})();
+</script>
 </body>
 </html>
