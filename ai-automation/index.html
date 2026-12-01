@@ -190,7 +190,7 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 .qs a{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--orange);color:#160b02;text-decoration:none;font-weight:600}
 
 /* "See it run": interactive workflow demos */
-.demo{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,var(--panel2),var(--bg2));overflow:hidden;margin-top:34px}
+.demo{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,var(--panel2),var(--bg2));overflow:clip;margin-top:34px}
 .dtabs{display:flex;gap:6px;padding:12px;border-bottom:1px solid var(--line);overflow-x:auto}
 .dtabs button{font:inherit;font-size:14px;font-weight:500;white-space:nowrap;padding:9px 14px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;min-height:40px}
 .dtabs button[aria-selected="true"]{background:#ffffff0d;border-color:var(--line);color:var(--ink)}
@@ -214,7 +214,11 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 .node.active{border-color:var(--cyan);box-shadow:0 0 0 3px #38bdf826;transform:translateX(4px)}
 .node.done{border-color:#34d39977}.node.done .st{color:var(--green)}
 .node.fail{border-color:#f472b6aa}.node.fail .st{color:var(--pink)}
-.side{display:grid;grid-template-rows:auto 1fr;min-width:0}
+.side{min-width:0;position:relative}
+/* the log/output/code panel runs the full height of the workflow and follows you as you scroll */
+.side .stick{position:sticky;top:76px;display:grid;grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 96px);max-height:100%}
+.side .stick .pane{max-height:none;height:100%}
+@media (max-width:900px){.side .stick{position:static;height:auto}.side .stick .pane{height:auto;max-height:440px}}
 .stabs{display:flex;gap:4px;padding:10px 12px;border-bottom:1px solid var(--line)}
 .stabs button{font:inherit;font-family:var(--f-mono);font-size:12px;padding:7px 11px;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer;min-height:36px}
 .stabs button[aria-selected="true"]{background:#ffffff0f;color:var(--ink)}
@@ -235,6 +239,23 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 .tchips button{font:inherit;font-size:13px;padding:6px 11px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
 .tchips button:hover{color:var(--ink);border-color:var(--cyan)}
 #ofc{display:block;width:100%;height:auto;image-rendering:pixelated}
+.swipe{display:none}
+/* phones: show the office bigger and let people swipe across it */
+@media (max-width:700px){
+  .officewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:relative}
+  .officewrap::-webkit-scrollbar{display:none}
+  #ofc{width:820px;max-width:none}
+  .swipe{display:block;position:sticky;left:0;font-family:var(--f-mono);font-size:12px;color:var(--muted);padding:8px 14px;background:#120f1c;border-top:1px solid var(--line)}
+  .canvas{padding:16px}
+  .node{grid-template-columns:36px 1fr;padding:10px 12px}
+  .node .st{grid-column:2;justify-self:start}
+  .node .ic{width:36px;height:36px;font-size:16px}
+  .dhead .run{width:100%;justify-content:center}
+  .guide .gb,.guide .gb svg{width:42px}
+  .guide .gt{font-size:14px}
+  .stabs button{flex:1}
+  .pane{font-size:12px}
+}
 .guide{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px}
 .guide .gb{flex:none;width:52px;animation:float 3.4s ease-in-out infinite}
 .guide .gb svg{width:52px;height:auto}
@@ -381,7 +402,7 @@ footer a,.row a{display:inline-block;padding:8px 2px}
   <p class="intro reveal">Interactive versions of the workflows I build. Run one and follow the data through every step, with the log and output a real run produces.</p>
   <div class="demo reveal">
     <div class="dtabs" role="tablist" id="dtabs"></div>
-    <div class="officewrap" id="officewrap"><canvas id="ofc" width="960" height="440" aria-label="Pixel office where AI agents work in their rooms; the active agent lights up during the run"></canvas></div>
+    <div class="officewrap" id="officewrap"><canvas id="ofc" width="960" height="440" aria-label="Pixel office where AI agents work in their rooms; the active agent lights up during the run"></canvas><div class="swipe">← swipe to see the whole office →</div></div>
     <div class="dbody">
       <div class="canvas">
         <div class="dhead"><h3 id="dtitle"></h3><button class="run" id="drun" type="button">▶ Run workflow</button></div>
@@ -393,14 +414,14 @@ footer a,.row a{display:inline-block;padding:8px 2px}
         <div class="guide"><div class="gb" id="gbot"></div><div class="gt" aria-live="polite"><b>DEMO-BOT</b><span id="gtext"></span></div></div>
         <div class="nodes" id="dnodes"></div>
       </div>
-      <div class="side">
+      <div class="side"><div class="stick">
         <div class="stabs" role="tablist" id="stabs">
           <button type="button" role="tab" data-p="log" aria-selected="true">Execution log</button>
           <button type="button" role="tab" data-p="out" aria-selected="false">Output</button>
           <button type="button" role="tab" data-p="code" aria-selected="false">Code</button>
         </div>
         <pre class="pane" id="dpane" aria-live="polite"></pre>
-      </div>
+      </div></div>
     </div>
     <div class="demo-note">Demo with sample data. The steps, logs and code follow the same structure as the systems I build for clients.</div>
   </div>
@@ -824,7 +845,11 @@ function frame(t){
   if(active>=0){var q=iso(AG[active][1],AG[active][2]);bubble(q[0]+24,q[1]-50,SAY[active]);var nm=AG[active][0];c.font="600 13px 'Geist Mono', monospace";c.fillStyle="#c6d2e8";c.fillText("● "+nm.toUpperCase()+" · WORKING",18,cv.height-16)}
   else{c.font="600 13px 'Geist Mono', monospace";c.fillStyle="#8a82a0";c.fillText("8 AI AGENTS + 2 HUMANS · PRESS ▶ RUN WORKFLOW",18,cv.height-16)}
 }
-window.__office=function(i){prevActive=active;active=i;if(i>=0&&prevActive>=0&&prevActive!==i)packet={from:prevActive,to:i,t0:performance.now()}};
+/* on phones the office is wider than the screen: keep the working agent in view */
+function follow(i,instant){if(wrap.scrollWidth<=wrap.clientWidth+2)return;var x=i>=0?iso(AG[i][1],AG[i][2])[0]:cv.width/2;var px=x*(cv.clientWidth/cv.width)-wrap.clientWidth/2;
+  if(wrap.scrollTo)wrap.scrollTo({left:Math.max(0,px),behavior:instant?'auto':'smooth'});else wrap.scrollLeft=px}
+window.__office=function(i){prevActive=active;active=i;if(i>=0&&prevActive>=0&&prevActive!==i)packet={from:prevActive,to:i,t0:performance.now()};follow(i)};
+setTimeout(function(){follow(-1,true)},300);
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(cv);
 function loop(t){var tab=document.querySelector('#dtabs [aria-selected="true"]');var show=!tab||tab.dataset.i==="0";if(wrap.hidden===show)wrap.hidden=!show;if(show&&visible&&!document.hidden)frame(t);if(!reduce)requestAnimationFrame(loop)}
 requestAnimationFrame(loop);if(document.fonts)document.fonts.ready.then(function(){frame(performance.now())});
