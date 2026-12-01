@@ -221,8 +221,19 @@ footer a{color:var(--muted)}.others{display:flex;gap:16px;flex-wrap:wrap}
 .pane{margin:0;padding:16px;font-family:var(--f-mono);font-size:12.5px;line-height:1.65;color:#c6d2e8;overflow:auto;max-height:430px;white-space:pre-wrap;word-break:break-word}
 .pane .t{color:#5b6b8c}.pane .ok{color:var(--green)}.pane .warn{color:var(--orange)}.pane .err{color:var(--pink)}.pane .k{color:var(--cyan)}.pane .s{color:#fbbf77}.pane .c{color:#5b6b8c}
 .demo-note{font-size:13px;color:var(--muted);padding:12px 16px;border-top:1px solid var(--line)}
-.officewrap{border:1px solid var(--line);border-radius:14px;background:#120f1c;margin:0 0 16px;overflow:hidden}
+.officewrap{border-bottom:1px solid var(--line);background:radial-gradient(ellipse 60% 70% at 50% 45%,#221c36,#120f1c);overflow:hidden}
 .officewrap[hidden]{display:none}
+.topicrow{display:grid;gap:8px;margin:0 0 16px}
+.topicrow[hidden]{display:none}
+.topicrow label{font-family:var(--f-mono);font-size:12px;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase}
+.tin{display:flex;gap:8px}
+.tin input{flex:1;min-width:0;font:inherit;font-size:16px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:#0b1120;color:var(--ink)}
+.tin input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.tin button{flex:none;width:46px;border-radius:10px;border:1px solid var(--line);background:#ffffff08;font-size:20px;cursor:pointer}
+.tin button:hover{border-color:var(--cyan)}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}
+.tchips button{font:inherit;font-size:13px;padding:6px 11px;min-height:34px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.tchips button:hover{color:var(--ink);border-color:var(--cyan)}
 #ofc{display:block;width:100%;height:auto;image-rendering:pixelated}
 .guide{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px}
 .guide .gb{flex:none;width:52px;animation:float 3.4s ease-in-out infinite}
@@ -370,10 +381,15 @@ footer a,.row a{display:inline-block;padding:8px 2px}
   <p class="intro reveal">Interactive versions of the workflows I build. Run one and follow the data through every step, with the log and output a real run produces.</p>
   <div class="demo reveal">
     <div class="dtabs" role="tablist" id="dtabs"></div>
+    <div class="officewrap" id="officewrap"><canvas id="ofc" width="960" height="440" aria-label="Pixel office where AI agents work in their rooms; the active agent lights up during the run"></canvas></div>
     <div class="dbody">
       <div class="canvas">
         <div class="dhead"><h3 id="dtitle"></h3><button class="run" id="drun" type="button">▶ Run workflow</button></div>
-        <div class="officewrap" id="officewrap"><canvas id="ofc" width="640" height="290" aria-label="Pixel office where AI agents work in their rooms; the active agent lights up during the run"></canvas></div>
+        <div class="topicrow" id="topicrow">
+          <label for="topic">Your business or topic</label>
+          <div class="tin"><input id="topic" type="text" maxlength="40" autocomplete="off" placeholder="e.g. coffee shop"><button type="button" id="dice" aria-label="Try another random topic" title="Random topic">🎲</button></div>
+          <div class="tchips" id="tchips"></div>
+        </div>
         <div class="guide"><div class="gb" id="gbot"></div><div class="gt" aria-live="polite"><b>DEMO-BOT</b><span id="gtext"></span></div></div>
         <div class="nodes" id="dnodes"></div>
       </div>
@@ -650,8 +666,8 @@ document.querySelectorAll('[data-year]').forEach(function(e){e.textContent=new D
 (function(){
 var FLOWS=[
  {id:"office",tab:"🏢 AI social media team",title:"One brief → a week of posts, handled by AI agents",sub:"Claude Code agents · shared brand memory · Meta & TikTok APIs",
-  nodes:[["💬","Client brief","\"Launch week for a coffee shop\"",0],["🧭","Strategist agent","weekly content plan",6200],["🔎","Trend Scout agent","trending sounds + hashtags",24000],["✍️","Copywriter agent","captions + hooks",8800],["🎬","Video Editor agent","3 reels, auto-captions",96000],["🎨","Designer agent","carousel + story graphics",17500],["✅","Human approval","you approve every post",0],["📅","Scheduler agent","FB · IG · TikTok",1300],["💬","Community agent","drafts replies to comments",2600],["📊","Analyst agent","weekly report",3400]],
-  log:[["Brief received: launch week, coffee shop, goal = foot traffic"],["Strategist: 7-day plan, 3 pillars (product, behind the scenes, offer)"],["Trend Scout: 4 trending sounds, 12 local hashtags saved to memory"],["Copywriter: 7 captions, 3 hook options each, brand voice applied"],["Video Editor: 3 reels cut, captions burned in, exported 9:16"],["Designer: 1 carousel (5 slides) + 2 story graphics"],["Approval: 7 posts approved by the human in charge"],["Scheduler: 7 posts queued (Meta Graph API + TikTok)"],["Community: 18 comments answered as drafts, 2 flagged for a human"],["Analyst: weekly report ready, best post = behind-the-scenes reel"]],
+  nodes:[["💬","Client brief","\"Launch week for {topic}\"",0],["🧭","Strategist agent","weekly content plan",6200],["🔎","Trend Scout agent","trending sounds + hashtags",24000],["✍️","Copywriter agent","captions + hooks",8800],["🎬","Video Editor agent","3 reels, auto-captions",96000],["🎨","Designer agent","carousel + story graphics",17500],["✅","Human approval","you approve every post",0],["📅","Scheduler agent","FB · IG · TikTok",1300],["💬","Community agent","drafts replies to comments",2600],["📊","Analyst agent","weekly report",3400]],
+  log:[["Brief received: launch week for {topic}"],["Strategist: 7-day plan, 3 pillars for {topic}"],["Trend Scout: 4 trending sounds, 12 hashtags for {topic} saved to memory"],["Copywriter: 7 captions, 3 hook options each, brand voice applied"],["Video Editor: 3 reels cut, captions burned in, exported 9:16"],["Designer: 1 carousel (5 slides) + 2 story graphics"],["Approval: 7 posts approved by the human in charge"],["Scheduler: 7 posts queued (Meta Graph API + TikTok)"],["Community: 18 comments answered as drafts, 2 flagged for a human"],["Analyst: weekly report ready, best post = behind-the-scenes reel"]],
   out:{brief:"Launch week for a coffee shop",team:["strategist","trend-scout","copywriter","video-editor","designer","scheduler","community","analyst"],plan:{days:7,pillars:["product","behind the scenes","offer"]},assets:{reels:3,carousels:1,stories:2,captions:7},approved_by:"human",scheduled:{facebook:7,instagram:7,tiktok:3},community:{replies_drafted:18,flagged_for_human:2},report:{best_post:"behind-the-scenes reel",next_week:"2 more BTS reels, post at 7am"}},
   code:"---\nname: copywriter\ndescription: Writes captions and hooks in the brand voice\n  for every post in the weekly plan. Never posts.\ntools: Read, Write\n---\n\nYou are the Copywriter of the social media team.\n\n## Before writing\nRead brand/voice.md, plan/week.md and research/trends.md.\n\n## For each post\n1. Write 3 hook options, max 8 words each.\n2. Write one caption, max 150 words, one clear CTA.\n3. Pick 5-8 hashtags from trends.md.\n4. Save to drafts/captions.md for the Editor and Designer.\n\n## Never\n- Publish anything. A human approves every post first."},
  {id:"lead",tab:"⚡ AI lead pipeline",title:"New lead → CRM in seconds",sub:"n8n · Claude API · GoHighLevel · Airtable",
@@ -674,8 +690,8 @@ var FLOWS=[
 /* DEMO-bot: plain-English guide for each workflow */
 var GUIDE={
  office:{intro:"Meet an AI social media team. Each agent has one job, like a real team. Press ▶ Run workflow and watch them work in the office above.",
-  steps:["A client sends one short brief: launch week for a coffee shop.","The Strategist agent plans the whole week: what to post, when, and why.","The Trend Scout finds trending sounds and local hashtags. Browsing the web takes a while.","The Copywriter writes captions and hooks in the brand's voice.","The Video Editor cuts 3 reels and adds captions. Video is the slowest job, about a minute and a half.","The Designer makes a carousel and story graphics.","Nothing goes live without a human. You approve every post first.","The Scheduler posts to Facebook, Instagram and TikTok at the best times.","The Community agent drafts replies to comments and flags tricky ones for a human.","The Analyst writes a weekly report: what worked and what to post next."],
-  done:"Done in {t}. One brief became a full week of posts, replies and a report, with a human approving everything. Ryan can build a team like this for your brand. See a sample agent file in the Code tab."},
+  steps:["A client sends one short brief: launch week for {topic}.","The Strategist agent plans the whole week: what to post, when, and why.","The Trend Scout finds trending sounds and local hashtags. Browsing the web takes a while.","The Copywriter writes captions and hooks in the brand's voice.","The Video Editor cuts 3 reels and adds captions. Video is the slowest job, about a minute and a half.","The Designer makes a carousel and story graphics.","Nothing goes live without a human. You approve every post first.","The Scheduler posts to Facebook, Instagram and TikTok at the best times.","The Community agent drafts replies to comments and flags tricky ones for a human.","The Analyst writes a weekly report: what worked and what to post next."],
+  done:"Done in {t}. Your {topic} brief became a full week of posts, hooks and captions. Open the Output tab to read them. Ryan can build a real AI team like this for your brand."},
  lead:{intro:"This workflow catches every new lead and gets it to your sales team in seconds. Press ▶ Run workflow and I'll explain each step.",
   steps:["A customer fills in your Facebook lead form.","The form sends their details to the workflow instantly.","I tidy the phone and email and check they're not already in your CRM.","AI reads their message and scores how ready they are to buy. This is the slowest step, around 2 seconds.","The lead is saved in GoHighLevel, in the right pipeline stage.","A copy goes to Airtable for your reports.","Your sales team gets a Slack ping to call them now."],
   done:"Done in {t}. Form to CRM to sales alert, with no one copying data by hand. Open the Output tab to see the data, or Code to see how it's built."},
@@ -686,6 +702,38 @@ var GUIDE={
   steps:["A developer pushes a code change.","The project is installed and built automatically on GitHub.","12 tests click through the site like a real customer would. One fails: the coupon doesn't apply!","A bug report with a screen recording is created automatically.","The team gets a Slack alert and the release is blocked until it's fixed."],
   done:"Done in {t}. That failed test just stopped a broken checkout from going live. This is why everything I ship is tested first."}
 };
+/* ---- topic input for the social media team: sample results built from templates ---- */
+var TOPICS=["coffee shop","dental clinic","fitness gym","online bakery","real estate agent","skincare brand","pet grooming","yoga studio","car detailing","food truck","milk tea shop","wedding photographer"];
+var topicIn=document.getElementById('topic'),topicRow=document.getElementById('topicrow'),topicNow="a coffee shop",gen=null;
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function randomTopic(){var cur=topicIn&&topicIn.value,t;do{t=pick(TOPICS)}while(t===cur&&TOPICS.length>1);if(topicIn)topicIn.value=t}
+function T(s){return String(s).replace(/\{topic\}/g,topicNow)}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function makePlan(topic){
+  var tag='#'+topic.replace(/[^a-z0-9]+/gi,' ').trim().split(' ').map(cap).join('');
+  var hooks=shuffle(["POV: you just found the best "+topic+" in town","3 things nobody tells you about choosing a "+topic,"We tried something new at our "+topic+"…","Why our "+topic+" customers keep coming back","Stop scrolling if you need a "+topic+" this week","A day behind the scenes at a "+topic,"The mistake most people make with their "+topic]).slice(0,3);
+  var days=[["Mon","Reel","Behind the scenes: a morning at the "+topic],["Tue","Carousel","5 quick tips from our "+topic+" team"],["Wed","Reel","Customer reaction / before and after"],["Thu","Story","Poll: what should we try next?"],["Fri","Post","Launch-week offer + clear call to action"],["Sat","Reel","Trending sound: day in the life at the "+topic],["Sun","Story","Week recap + thank-you to customers"]];
+  var caps=["Launch week at our "+topic+"! 🎉 Here's a peek behind the scenes. Come say hi this week and tell us you saw this post. "+tag,
+            "New here? This is what a visit to our "+topic+" really looks like. Save this post and send it to a friend who needs it 👇 "+tag];
+  return{topic:topic,pillars:["Behind the scenes","Tips & education","Offer & social proof"],hooks:hooks,week:days,captions:caps,
+    hashtags:[tag,tag+"Life","#SmallBusiness","#ShopLocal","#Reels","#LaunchWeek"],best_times:["7:00 AM","12:30 PM","7:30 PM"]};
+}
+function planText(g){var L=[];
+  L.push('<span class="k">CONTENT PLAN · '+esc(g.topic.toUpperCase())+'</span>  <span class="c">(sample built from templates)</span>','');
+  L.push('<span class="ok">Pillars</span>  '+esc(g.pillars.join(' · ')),'');
+  L.push('<span class="ok">Hooks</span>');g.hooks.forEach(function(h,i){L.push('  '+(i+1)+'. '+esc(h))});L.push('');
+  L.push('<span class="ok">7-day plan</span>');g.week.forEach(function(d){L.push('  <span class="s">'+d[0]+'</span>  '+esc((d[1]+'          ').slice(0,9))+esc(d[2]))});L.push('');
+  L.push('<span class="ok">Sample captions</span>');g.captions.forEach(function(cp){L.push('  “'+esc(cp)+'”')});L.push('');
+  L.push('<span class="ok">Hashtags</span>  '+esc(g.hashtags.join(' ')));
+  L.push('<span class="ok">Best times</span>  '+esc(g.best_times.join(' · ')));
+  return L.join('\n')}
+if(topicIn){randomTopic();
+  document.getElementById('dice').addEventListener('click',function(){randomTopic();topicIn.focus()});
+  var tc=document.getElementById('tchips');tc.innerHTML=shuffle(TOPICS).slice(0,5).map(function(t){return '<button type="button">'+t+'</button>'}).join('');
+  tc.addEventListener('click',function(e){var b=e.target.closest('button');if(b){topicIn.value=b.textContent;topicIn.focus()}});
+  topicIn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();document.getElementById('drun').click()}});
+}
 var gtext=document.getElementById('gtext'),gtimer=null;
 function guide(html){if(!gtext)return;clearInterval(gtimer);var plain=html.replace(/<[^>]+>/g,'');if(matchMedia('(prefers-reduced-motion: reduce)').matches){gtext.innerHTML=html;return}
   var start=Date.now();gtimer=setInterval(function(){var i=Math.floor((Date.now()-start)/6);gtext.textContent=plain.slice(0,i);if(i>=plain.length){clearInterval(gtimer);gtext.innerHTML=html}},30)}
@@ -699,15 +747,18 @@ function code(s){return esc(s).split('\n').map(function(l){return /^\s*\/\//.tes
 var lastTotal=0;
 function fmt(ms){return ms<1000?Math.round(ms)+'ms':ms<60000?(ms/1000).toFixed(ms<10000?2:1)+'s':Math.floor(ms/60000)+'m '+Math.round(ms%60000/1000)+'s'}
 function outWithTotal(){var o=JSON.parse(JSON.stringify(cur.out));o.duration_ms=Math.round(lastTotal);return o}
-function show(){pane.innerHTML=view==="log"?(logHTML||'<span class="t">Press ▶ Run workflow to start.</span>'):view==="out"?(logHTML.indexOf('Finished in')>-1?json(outWithTotal()):'<span class="t">Run the workflow to see the output.</span>'):code(cur.code)}
+function show(){pane.innerHTML=view==="log"?(logHTML||'<span class="t">Press ▶ Run workflow to start.</span>'):view==="out"?(logHTML.indexOf('Finished in')>-1?(cur.id==="office"&&gen?planText(gen):json(outWithTotal())):'<span class="t">Run the workflow to see the output.</span>'):code(cur.code)}
 function draw(){title.innerHTML=esc(cur.title)+'<small>'+esc(cur.sub)+'</small>';
-  nodesEl.innerHTML=cur.nodes.map(function(n,i){return '<div class="node" data-i="'+i+'"><div class="ic">'+n[0]+'</div><div><b>'+esc(n[1])+'</b><span>'+esc(n[2])+'</span></div><div class="st">idle</div></div>'}).join('');
-  logHTML="";show();guide(GUIDE[cur.id].intro)}
+  if(topicRow)topicRow.hidden=cur.id!=="office";
+  nodesEl.innerHTML=cur.nodes.map(function(n,i){return '<div class="node" data-i="'+i+'"><div class="ic">'+n[0]+'</div><div><b>'+esc(n[1])+'</b><span>'+esc(T(n[2]))+'</span></div><div class="st">idle</div></div>'}).join('');
+  logHTML="";show();guide(cur.id==="office"?"Type your business or topic above, or keep the random one, then press ▶ Run workflow. The AI team will build a sample week of content for it.":GUIDE[cur.id].intro)}
 tabs.innerHTML=FLOWS.map(function(f,i){return '<button type="button" role="tab" data-i="'+i+'" aria-selected="'+(i===0)+'">'+f.tab+'</button>'}).join('');
 tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||running)return;tabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});cur=FLOWS[+b.dataset.i];draw()});
 stabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;stabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x===b)});view=b.dataset.p;show()});
 function stamp(ms){var d=new Date(Date.UTC(2025,0,1,9,0,0)+ms);return d.toISOString().slice(11,23)}
 runBtn.addEventListener('click',function(){if(running)return;running=true;runBtn.disabled=true;runBtn.textContent='● Running…';
+  if(cur.id==="office"){var raw=(topicIn&&topicIn.value.trim())||"coffee shop";raw=raw.replace(/[<>]/g,'').slice(0,40);topicNow=raw;gen=makePlan(raw);
+    var s0=nodesEl.querySelector('.node span');if(s0)s0.textContent=T(cur.nodes[0][2])}
   var els=nodesEl.querySelectorAll('.node');els.forEach(function(n){n.className='node';n.querySelector('.st').textContent='idle'});
   logHTML='<span class="t">'+stamp(0)+'</span> <span class="k">▶ Workflow started</span>\n';view="log";stabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.p==="log")});show();
   var i=0,t=0,dur=[];
@@ -716,11 +767,11 @@ runBtn.addEventListener('click',function(){if(running)return;running=true;runBtn
   (function step(){
     if(i>0){var prev=els[i-1],failed=cur.fail===i-1,d=dur[i-1];prev.className='node '+(failed?'fail':'done');prev.querySelector('.st').textContent=failed?'✗ 1 failed · '+fmt(d):(d?'✓ '+fmt(d):(i-1===0?'✓ trigger':'✓ approved'))}
     if(window.__office)window.__office(cur.id==="office"&&i<els.length?i:-1);
-    if(i>=els.length){lastTotal=t;guide(GUIDE[cur.id].done.replace('{t}',fmt(t)));logHTML+='<span class="t">'+stamp(t)+'</span> '+(cur.fail!=null?'<span class="warn">■ Finished in '+fmt(t)+' · issue caught before release</span>':cur.id==="office"?'<span class="ok">■ Finished in '+fmt(t)+' · week scheduled, report ready</span>':'<span class="ok">■ Finished in '+fmt(t)+' · all steps passed</span>')+'\n';show();running=false;runBtn.disabled=false;runBtn.textContent='↻ Run again';return}
+    if(i>=els.length){lastTotal=t;guide(T(GUIDE[cur.id].done.replace('{t}',fmt(t))));if(cur.id==="office"){view="out";stabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-selected',x.dataset.p==="out")})}logHTML+='<span class="t">'+stamp(t)+'</span> '+(cur.fail!=null?'<span class="warn">■ Finished in '+fmt(t)+' · issue caught before release</span>':cur.id==="office"?'<span class="ok">■ Finished in '+fmt(t)+' · week scheduled, report ready</span>':'<span class="ok">■ Finished in '+fmt(t)+' · all steps passed</span>')+'\n';show();running=false;runBtn.disabled=false;runBtn.textContent='↻ Run again';return}
     var el=els[i];el.className='node active';el.querySelector('.st').textContent='running…';
-    guide('<span class="step">STEP '+(i+1)+'/'+els.length+'</span>'+esc(GUIDE[cur.id].steps[i]||''));
+    guide('<span class="step">STEP '+(i+1)+'/'+els.length+'</span>'+esc(T(GUIDE[cur.id].steps[i]||'')));
     t+=dur[i];var L=cur.log[i]||[""];
-    logHTML+='<span class="t">'+stamp(t)+'</span> '+(L[1]?'<span class="err">'+esc(L[0])+'</span>':esc(L[0]))+'\n';show();pane.scrollTop=pane.scrollHeight;
+    logHTML+='<span class="t">'+stamp(t)+'</span> '+(L[1]?'<span class="err">'+esc(T(L[0]))+'</span>':esc(T(L[0])))+'\n';show();pane.scrollTop=pane.scrollHeight;
     i++;timer=setTimeout(step,matchMedia('(prefers-reduced-motion: reduce)').matches?150:750)})();
 });
 draw();
@@ -735,7 +786,7 @@ draw();
 var cv=document.getElementById('ofc'),wrap=document.getElementById('officewrap');if(!cv)return;
 var c=cv.getContext('2d');c.imageSmoothingEnabled=false;
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var TW=46,TH=23,OX=320,OY=46;
+var TW=72,TH=36,OX=480,OY=74,K=1.55;
 function iso(x,y){return[OX+(x-y)*TW/2,OY+(x+y)*TH/2]}
 function quad(p,f,s){c.beginPath();p.forEach(function(q,i){i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.closePath();c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=1;c.stroke()}}
 function rgba(h,a){var n=parseInt(h.slice(1),16);return"rgba("+(n>>16&255)+","+(n>>8&255)+","+(n&255)+","+a+")"}
@@ -752,24 +803,26 @@ function sprite(x,y,s,shirt,human,t,on,seed){
   if(human){P("#1d1a24",3,3);P("#1d1a24",5,3)}
   P(shirt,1,5,6,3);var arm=on?(Math.floor(t/120+seed)%2?-.5:.5):0;P("#c9d3e6",0,5+arm,1,2);P("#c9d3e6",7,5-arm,1,2);P("#2d2a3a",2,8,2,2);P("#2d2a3a",4,8,2,2);
 }
-function desk(x,y,col,on,t){quad([[x-17,y+1],[x,y-7],[x+17,y+1],[x,y+9]],"#8b6a4a");quad([[x-17,y+1],[x,y+9],[x,y+13],[x-17,y+5]],"#6f5338");quad([[x+17,y+1],[x,y+9],[x,y+13],[x+17,y+5]],"#5d452f");
-  c.fillStyle="#26232f";c.fillRect(x-7,y-15,14,9);c.fillStyle=on?(Math.floor(t/180)%2?col:rgba(col,.7)):"#3a3550";c.fillRect(x-5,y-13,10,5)}
-function bubble(x,y,txt){c.font="8px 'Geist Mono', monospace";var w=c.measureText(txt).width+12;var bx=Math.max(4,Math.min(cv.width-w-4,x-w/2)),by=y-20;
-  c.fillStyle="#efeaf6";c.fillRect(bx,by,w,15);c.fillRect(Math.round(x-2),by+15,4,3);c.fillStyle="#13111a";c.fillText(txt,bx+6,by+11)}
+function desk(x,y,col,on,t){var k=K;quad([[x-17*k,y+1*k],[x,y-7*k],[x+17*k,y+1*k],[x,y+9*k]],"#8b6a4a");quad([[x-17*k,y+1*k],[x,y+9*k],[x,y+13*k],[x-17*k,y+5*k]],"#6f5338");quad([[x+17*k,y+1*k],[x,y+9*k],[x,y+13*k],[x+17*k,y+5*k]],"#5d452f");
+  c.fillStyle="#26232f";c.fillRect(x-7*k,y-15*k,14*k,9*k);c.fillStyle=on?(Math.floor(t/180)%2?col:rgba(col,.7)):"#3a3550";c.fillRect(x-5*k,y-13*k,10*k,5*k);
+  if(on){c.fillStyle=rgba(col,.18);c.beginPath();c.ellipse(x,y-9*k,26*k,14*k,0,0,7);c.fill()}}
+function bubble(x,y,txt){c.font="600 13px 'Geist', sans-serif";var w=c.measureText(txt).width+18;var bx=Math.max(6,Math.min(cv.width-w-6,x-w/2)),by=y-30;
+  c.fillStyle="#efeaf6";c.beginPath();c.roundRect?c.roundRect(bx,by,w,24,6):c.rect(bx,by,w,24);c.fill();c.fillRect(Math.round(x-3),by+24,6,5);c.fillStyle="#13111a";c.fillText(txt,bx+9,by+16)}
 function frame(t){
   c.clearRect(0,0,cv.width,cv.height);
   for(var gx=0;gx<9.6;gx++)for(var gy=0;gy<8;gy++)quad([iso(gx,gy),iso(gx+1,gy),iso(gx+1,gy+1),iso(gx,gy+1)],(gx+gy)%2?"#2a2540":"#231f36");
-  var H=34;quad([iso(0,0),iso(9.6,0),[iso(9.6,0)[0],iso(9.6,0)[1]-H],[iso(0,0)[0],iso(0,0)[1]-H]],"#3a3355");quad([iso(0,0),iso(0,8),[iso(0,8)[0],iso(0,8)[1]-H],[iso(0,0)[0],iso(0,0)[1]-H]],"#2f2a46");
+  var H=52;quad([iso(0,0),iso(9.6,0),[iso(9.6,0)[0],iso(9.6,0)[1]-H],[iso(0,0)[0],iso(0,0)[1]-H]],"#3a3355");quad([iso(0,0),iso(0,8),[iso(0,8)[0],iso(0,8)[1]-H],[iso(0,0)[0],iso(0,0)[1]-H]],"#2f2a46");
   var activeRoom=active>=0?AG[active][5]:-9;
   ROOMS.forEach(function(r,i){var on=i===activeRoom;quad([iso(r.x+.1,r.y+.1),iso(r.x+3,r.y+.1),iso(r.x+3,r.y+3.4),iso(r.x+.1,r.y+3.4)],rgba(r.c,on?.38+.1*Math.sin(t/200):.13),rgba(r.c,on?1:.55));
-    var l=iso(r.x+1.6,r.y+3.1);c.font="7px 'Geist Mono', monospace";c.textAlign="center";c.fillStyle=rgba(r.c,on?1:.75);c.fillText(r.n,l[0],l[1]+10)});
+    var l=iso(r.x+1.6,r.y+3.1);c.font="600 11px 'Geist Mono', monospace";c.textAlign="center";c.fillStyle=rgba(r.c,on?1:.8);c.fillText(r.n,l[0],l[1]+14)});
   c.textAlign="left";
   var order=AG.map(function(a,i){return i}).sort(function(a,b){return(AG[a][1]+AG[a][2])-(AG[b][1]+AG[b][2])});
-  order.forEach(function(i){var a=AG[i],p=iso(a[1],a[2]),on=i===active;desk(p[0],p[1],a[3],on,t);sprite(p[0]+6,p[1]-30,2.4,a[3],a[4],t,on,i)});
+  order.forEach(function(i){var a=AG[i],p=iso(a[1],a[2]),on=i===active;desk(p[0],p[1],a[3],on,t);sprite(p[0]+9,p[1]-48,3.8,a[3],a[4],t,on,i);
+    if(!on){c.font="500 10px 'Geist Mono', monospace";c.textAlign="center";c.fillStyle="#8a82a0";c.fillText(a[0],p[0]+24,p[1]+28);c.textAlign="left"}});
   if(packet){var k=Math.min(1,(t-packet.t0)/650),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,a=iso(AG[packet.from][1],AG[packet.from][2]),b=iso(AG[packet.to][1],AG[packet.to][2]);
-    var px=a[0]+(b[0]-a[0])*e,py=a[1]-34+(b[1]-a[1])*e-Math.sin(k*Math.PI)*36;c.fillStyle="#f28c28";c.fillRect(px-5,py-6,10,12);c.fillStyle="#fff7";c.fillRect(px-3,py-3,6,1.5);c.fillRect(px-3,py,6,1.5);if(k>=1)packet=null}
-  if(active>=0){var q=iso(AG[active][1],AG[active][2]);bubble(q[0]+15,q[1]-30,SAY[active]);var nm=AG[active][0];c.font="8px 'Geist Mono', monospace";c.fillStyle="#a59db5";c.fillText(nm.toUpperCase()+" · WORKING",12,cv.height-10)}
-  else{c.font="8px 'Geist Mono', monospace";c.fillStyle="#6b6577";c.fillText("8 AGENTS + 1 HUMAN · PRESS RUN",12,cv.height-10)}
+    var px=a[0]+(b[0]-a[0])*e,py=a[1]-52+(b[1]-a[1])*e-Math.sin(k*Math.PI)*54;c.fillStyle="#f28c28";c.fillRect(px-8,py-10,16,20);c.fillStyle="#fff8";c.fillRect(px-5,py-5,10,2);c.fillRect(px-5,py,10,2);c.fillRect(px-5,py+5,7,2);if(k>=1)packet=null}
+  if(active>=0){var q=iso(AG[active][1],AG[active][2]);bubble(q[0]+24,q[1]-50,SAY[active]);var nm=AG[active][0];c.font="600 13px 'Geist Mono', monospace";c.fillStyle="#c6d2e8";c.fillText("● "+nm.toUpperCase()+" · WORKING",18,cv.height-16)}
+  else{c.font="600 13px 'Geist Mono', monospace";c.fillStyle="#8a82a0";c.fillText("8 AI AGENTS + 2 HUMANS · PRESS ▶ RUN WORKFLOW",18,cv.height-16)}
 }
 window.__office=function(i){prevActive=active;active=i;if(i>=0&&prevActive>=0&&prevActive!==i)packet={from:prevActive,to:i,t0:performance.now()}};
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(cv);
