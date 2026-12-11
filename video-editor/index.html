@@ -23,6 +23,7 @@
 .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;align-items:start}
 .work{display:grid;gap:10px;min-width:0}
 .work.wide{grid-column:span 2}
+.work[hidden]{display:none}
 @media (max-width:480px){.work.wide{grid-column:auto}}
 .player{position:relative;border-radius:14px;overflow:hidden;background:#0a0f1d;border:1px solid var(--line);aspect-ratio:9/16}
 .work.wide .player{aspect-ratio:16/9}
