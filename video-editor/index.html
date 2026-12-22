@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="editor.css">
 <style>
 :root{--accent:#FB923C;--accent-2:#F43F5E;--on-accent:#1a0d03}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
@@ -86,11 +87,26 @@ body.lbopen{overflow:hidden}
 </div></nav>
 
 <main id="top">
-<header class="hero"><div class="wrap">
-  <span class="mono">Short-form &amp; AI video editor · Video content strategist</span>
-  <h1>Reels that stop the scroll in the <em>first 2 seconds.</em></h1>
-  <p class="lead">I edit 9:16 ads and reels built to stop the scroll: strong hooks, fast jump cuts, punch-ins, bold captions, B-roll and sound design. I pair Premiere Pro, After Effects and CapCut with AI tools like Kling, Veo, Seedance and ElevenLabs, so you get more finished videos, faster.</p>
-  <div class="cta"><a class="btn solid" href="#work">Watch the work</a><a class="btn ghost" href="#contact">Get a quote</a></div>
+<header class="hero ed-hero"><div class="wrap">
+  <div class="ed" id="ed">
+    <div class="ed-intro">
+      <p class="who">Hi, I'm Ryan Decena, a short-form &amp; AI video editor.</p>
+      <h1>Reels that stop the scroll in the <em>first 2 seconds.</em></h1>
+      <p class="lead">Send me raw footage or just an idea. You get back a finished vertical video with a strong hook, bold captions and clean sound.</p>
+      <ul class="offer"><li>Ads, reels &amp; Shorts</li><li>AI UGC &amp; product ads</li><li>Long videos into clips</li><li>Content strategy</li></ul>
+      <div class="cta"><a class="btn solid" href="#contact">Get a quote</a><a class="btn ghost" href="#work">Watch the work</a></div>
+    </div>
+    <div class="ed-view"><div class="stage" title="Play or pause"><div class="pic"></div><div class="flash"></div><div class="cap" hidden></div></div></div>
+    <div class="ed-insp" aria-label="Clip settings" role="region"></div>
+    <div class="ed-bar" role="toolbar" aria-label="Editing tools">
+      <button type="button" class="play" data-a="play" aria-label="Play"></button><time>00:00.0<span></span></time>
+      <button type="button" data-a="split" title="Split at the playhead (S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><b>Split</b></button><button type="button" data-a="del" title="Delete clip (Del)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><b>Delete</b></button><button type="button" data-a="text" title="Add text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><b>Add text</b></button><button type="button" data-a="fx" title="Add effect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"/></svg><b>Add effect</b></button>
+      <span class="sp"></span>
+      <button type="button" data-a="undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 016 6"/></svg><b>Undo</b></button><button type="button" data-a="redo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 00-6 6"/></svg><b>Redo</b></button><button type="button" data-a="reset" title="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.5 10A8 8 0 1112 20"/></svg><b>Start over</b></button>
+    </div>
+    <div class="ed-tl" aria-label="Timeline" role="region"><div class="tl-in"><div class="ruler"></div><div class="trk t"></div><div class="trk f"></div><div class="trk v"></div><div class="phead"></div></div></div>
+    <span class="sr" role="status"></span>
+  </div>
   <div class="facts">
     <div><b>6+ yrs</b><span>editing experience</span></div>
     <div><b>5–8 a day</b><span>finished 30–60s ads or reels</span></div>
@@ -282,5 +298,6 @@ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 toTop.addEventListener('click',function(){var smooth=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:smooth?'smooth':'auto'})});
 </script>
 <script src="site.js"></script>
+<script src="editor.js"></script>
 </body>
 </html>
